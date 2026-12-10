@@ -120,12 +120,12 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.8",
-    "@ankhorage/devtools": "^2.11.4",
+    "@ankhorage/devtools": "^2.11.5",
     "@ankhorage/paradox": "^0.6.0",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "typescript": "~6.0.3"
   },
   "sideEffects": false,
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }
