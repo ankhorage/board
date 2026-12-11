@@ -116,7 +116,7 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^26.13.0"
+    "@ankhorage/contracts": "^28.5.0"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.7",
