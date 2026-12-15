@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 
+import { boardWebsiteUrlAsync } from './features/recognition-boarding/boardWebsiteUrlAsync.js';
+import type { RecognitionBoardingResult } from './types/recognitionBoarding.js';
 import {
   inspectWebsite,
   type InspectWebsiteOptions,
@@ -7,7 +10,9 @@ import {
 } from './webInspection.js';
 
 export interface BoardCommandServices {
+  boardWebsiteUrl(url: string): Promise<RecognitionBoardingResult>;
   inspectWebsite(options: { readonly url: string }): Promise<InspectWebsiteResult>;
+  readRecognitionFile(path: string): Promise<string>;
 }
 
 export function createDefaultBoardCommandServices(
@@ -48,6 +53,8 @@ export function createDefaultBoardCommandServices(
         };
 
   return {
+    boardWebsiteUrl: async (url) => await boardWebsiteUrlAsync(url),
+    readRecognitionFile: async (path) => await readFile(path, 'utf8'),
     inspectWebsite({ url }) {
       return inspectWebsite(url, inspectWebsiteOptions);
     },

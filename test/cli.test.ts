@@ -1,10 +1,28 @@
-import { join } from 'node:path';
-
 import { describe, expect, it } from 'bun:test';
 
 import packageJson from '../package.json';
 import { runCli } from '../src/cli/index.js';
+import { boardWebsiteRecognition } from '../src/index.js';
+
+import recognitionFixture from './fixtures/wordpress-recognition.json';
 import { createBufferedContext, createStubBoardCommandServices } from './testSupport.js';
+
+function createSuccessfulBoardServices() {
+  const [home] = recognitionFixture.pages;
+  if (home === undefined) {
+    throw new Error('wordpress recognition fixture must include a home page.');
+  }
+
+  const result = boardWebsiteRecognition({ ...recognitionFixture, navigation: [], pages: [home] });
+  if (!result.ok) {
+    throw new Error(result.message);
+  }
+
+  return {
+    ...createStubBoardCommandServices(),
+    boardWebsiteUrl: () => Promise.resolve(result),
+  };
+}
 
 describe('runCli', () => {
   it('prints help with no arguments', async () => {
@@ -36,36 +54,7 @@ describe('runCli', () => {
   });
 
   it('dispatches web through the shared runner', async () => {
-    const services = createStubBoardCommandServices(() =>
-      Promise.resolve({
-        exitCode: 0,
-        plan: {
-          app: {
-            suggestedName: 'Example Domain',
-            suggestedSlug: 'example-domain',
-          },
-          diagnostics: [],
-          kind: 'web-boarding-plan',
-          observedLinks: [],
-          routes: [
-            {
-              description: 'Fixture route',
-              headings: ['Example Domain'],
-              path: '/',
-              sections: ['Hero'],
-              sourceUrl: 'https://example.com/',
-              title: 'Example Domain',
-            },
-          ],
-          source: {
-            fetchedUrl: 'https://example.com/',
-            kind: 'website',
-            url: 'https://example.com/',
-          },
-          version: 1,
-        },
-      }),
-    );
+    const services = createSuccessfulBoardServices();
     const context = createBufferedContext({
       services,
       version: packageJson.version,
@@ -73,8 +62,8 @@ describe('runCli', () => {
     const result = await runCli(['web', 'https://example.com'], context);
 
     expect(result.exitCode).toBe(0);
-    expect(context.stdout).toContain('"kind": "web-boarding-plan"');
-    expect(context.stdout).toContain('"url": "https://example.com/"');
+    expect(context.stdout).toContain('"kind": "recognition-boarding-plan"');
+    expect(context.stdout).toContain('"url": "https://wp.example.test/"');
   });
 
   it('dispatches openapi through the shared runner', async () => {
@@ -168,58 +157,45 @@ describe('runCli', () => {
 });
 
 describe('package-scoped CLI commands', () => {
-  const fixturePath = join(import.meta.dir, 'fixtures', 'example-com.html');
   const cwd = import.meta.dir.replace(/\/test$/, '');
+  const recognitionPath = 'test/fixtures/wordpress-recognition.json';
 
-  it('covers `bun src/cli/index.ts web https://example.com`', () => {
+  it('covers `bun src/cli/index.ts web --recognition <file>`', () => {
     const result = Bun.spawnSync(
-      [process.execPath, 'src/cli/index.ts', 'web', 'https://example.com'],
+      [process.execPath, 'src/cli/index.ts', 'web', '--recognition', recognitionPath],
       {
         cwd,
-        env: {
-          ...process.env,
-          ANKHORAGE_BOARD_TEST_WEB_FIXTURE_PATH: fixturePath,
-          ANKHORAGE_BOARD_TEST_WEB_FIXTURE_RESPONSE_URL: 'https://example.com/',
-        },
         stderr: 'pipe',
         stdout: 'pipe',
       },
     );
 
-    expect(result.exitCode).toBe(0);
-    const stdout = result.stdout.toString();
-    expect(stdout).toContain('"kind": "web-boarding-plan"');
-    expect(stdout).toContain('"url": "https://example.com/"');
+    expect(result.exitCode).toBe(1);
+    expect(JSON.parse(result.stdout.toString())).toMatchObject({
+      kind: 'recognition-boarding-plan',
+    });
   });
 
-  it('covers `bun src/cli/index.ts web https://example.com --plan` and keeps output identical', () => {
-    const env = {
-      ...process.env,
-      ANKHORAGE_BOARD_TEST_WEB_FIXTURE_PATH: fixturePath,
-      ANKHORAGE_BOARD_TEST_WEB_FIXTURE_RESPONSE_URL: 'https://example.com/',
-    };
-
+  it('keeps the recognition plan output identical with an explicit --plan flag', () => {
     const withoutPlan = Bun.spawnSync(
-      [process.execPath, 'src/cli/index.ts', 'web', 'https://example.com'],
+      [process.execPath, 'src/cli/index.ts', 'web', '--recognition', recognitionPath],
       {
         cwd,
-        env,
         stderr: 'pipe',
         stdout: 'pipe',
       },
     );
     const withPlan = Bun.spawnSync(
-      [process.execPath, 'src/cli/index.ts', 'web', 'https://example.com', '--plan'],
+      [process.execPath, 'src/cli/index.ts', 'web', '--recognition', recognitionPath, '--plan'],
       {
         cwd,
-        env,
         stderr: 'pipe',
         stdout: 'pipe',
       },
     );
 
-    expect(withoutPlan.exitCode).toBe(0);
-    expect(withPlan.exitCode).toBe(0);
-    expect(withPlan.stdout.toString()).toBe(withoutPlan.stdout.toString());
+    expect(withoutPlan.exitCode).toBe(1);
+    expect(withPlan.exitCode).toBe(1);
+    expect(withPlan.stderr.toString()).toBe(withoutPlan.stderr.toString());
   });
 });

@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "documentId": "recognition-wp",
+  "observedDocumentId": "observation-wp",
+  "recognizedAt": "2026-12-01T00:00:00.000Z",
+  "source": {
+    "crawlerId": "scraper",
+    "crawlerVersion": "0.0.0",
+    "crawlId": "crawl-1",
+    "revision": null
+  },
+  "site": {
+    "id": "wp",
+    "url": "https://wp.example.test/"
+  },
+  "navigation": [
+    {
+      "id": "nav-home",
+      "label": "Home",
+      "url": "https://wp.example.test/",
+      "sourceRef": "home#nav-home"
+    },
+    {
+      "id": "nav-about",
+      "label": "About",
+      "url": "https://wp.example.test/about/",
+      "sourceRef": "home#nav-about"
+    },
+    {
+      "id": "nav-blog",
+      "label": "Blog",
+      "url": "https://wp.example.test/blog/",
+      "sourceRef": "home#nav-blog"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "url": "https://wp.example.test/",
+      "path": "/",
+      "root": {
+        "id": "[\"home\",\"body\"]",
+        "type": "View",
+        "children": [
+          {
+            "id": "[\"home\",\"h1\"]",
+            "type": "Heading",
+            "props": {
+              "text": "Welcome",
+              "level": 1
+            }
+          },
+          {
+            "id": "[\"home\",\"p1\"]",
+            "type": "RichText",
+            "props": {
+              "html": "Hello <span style=\"color: rgb(255, 0, 0)\">red</span> world"
+            }
+          },
+          {
+            "id": "[\"home\",\"grid\"]",
+            "type": "Grid",
+            "props": {
+              "columns": 3,
+              "gap": 16
+            },
+            "children": [
+              {
+                "id": "[\"home\",\"card1\"]",
+                "type": "Card",
+                "props": {
+                  "title": "Feature 1",
+                  "description": "Text 1"
+                }
+              },
+              {
+                "id": "[\"home\",\"card2\"]",
+                "type": "Card",
+                "props": {
+                  "title": "Feature 2",
+                  "description": "Text 2"
+                }
+              },
+              {
+                "id": "[\"home\",\"card3\"]",
+                "type": "Card",
+                "props": {
+                  "title": "Feature 3",
+                  "description": "Text 3"
+                }
+              }
+            ]
+          },
+          {
+            "id": "[\"home\",\"hero\"]",
+            "type": "Image",
+            "props": {
+              "src": "https://wp.example.test/wp-content/uploads/hero.jpg",
+              "alt": "Hero"
+            }
+          },
+          {
+            "id": "[\"home\",\"l-about\"]",
+            "type": "Link",
+            "props": {
+              "href": "https://wp.example.test/about/",
+              "children": "About us"
+            }
+          },
+          {
+            "id": "[\"home\",\"l-gone\"]",
+            "type": "Link",
+            "props": {
+              "href": "https://wp.example.test/gone/",
+              "children": "Gone"
+            }
+          },
+          {
+            "id": "[\"home\",\"l-ext\"]",
+            "type": "Link",
+            "props": {
+              "href": "https://example.org/",
+              "children": "External"
+            }
+          },
+          {
+            "id": "[\"home\",\"btn\"]",
+            "type": "Button",
+            "props": {
+              "label": "Subscribe"
+            }
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "id": "[\"home\",\"body\"]",
+          "componentType": "View",
+          "sourceRefs": ["home#body"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"h1\"]",
+          "componentType": "Heading",
+          "sourceRefs": ["home#h1"],
+          "confidence": 1,
+          "props": [
+            {
+              "name": "level",
+              "value": 1,
+              "originalValues": [1]
+            }
+          ],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"p1\"]",
+          "componentType": "RichText",
+          "sourceRefs": ["home#p1"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"grid\"]",
+          "componentType": "Grid",
+          "sourceRefs": ["home#grid"],
+          "confidence": 1,
+          "props": [
+            {
+              "name": "columns",
+              "value": 3,
+              "originalValues": [3]
+            }
+          ],
+          "responsive": [
+            {
+              "viewportId": "mobile",
+              "props": [
+                {
+                  "name": "columns",
+                  "value": 1,
+                  "originalValues": [1]
+                }
+              ]
+            },
+            {
+              "viewportId": "desktop",
+              "props": [
+                {
+                  "name": "columns",
+                  "value": 3,
+                  "originalValues": [3]
+                }
+              ]
+            }
+          ],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"card1\"]",
+          "componentType": "Card",
+          "sourceRefs": ["home#card1"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"card2\"]",
+          "componentType": "Card",
+          "sourceRefs": ["home#card2"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"card3\"]",
+          "componentType": "Card",
+          "sourceRefs": ["home#card3"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"hero\"]",
+          "componentType": "Image",
+          "sourceRefs": ["home#hero"],
+          "confidence": 1,
+          "props": [
+            {
+              "name": "media",
+              "value": [
+                {
+                  "kind": "image",
+                  "url": "https://wp.example.test/wp-content/uploads/hero.jpg",
+                  "assetId": "asset-hero",
+                  "alt": "Hero",
+                  "sourceRef": "home#hero"
+                }
+              ],
+              "originalValues": [
+                [
+                  {
+                    "kind": "image",
+                    "url": "https://wp.example.test/wp-content/uploads/hero.jpg",
+                    "assetId": "asset-hero",
+                    "alt": "Hero",
+                    "sourceRef": "home#hero"
+                  }
+                ]
+              ]
+            }
+          ],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"l-about\"]",
+          "componentType": "Link",
+          "sourceRefs": ["home#l-about"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"l-gone\"]",
+          "componentType": "Link",
+          "sourceRefs": ["home#l-gone"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"l-ext\"]",
+          "componentType": "Link",
+          "sourceRefs": ["home#l-ext"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"home\",\"btn\"]",
+          "componentType": "Button",
+          "sourceRefs": ["home#btn"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "url": "https://wp.example.test/about/",
+      "path": "/about/",
+      "root": {
+        "id": "[\"about\",\"body\"]",
+        "type": "View",
+        "children": [
+          {
+            "id": "[\"about\",\"h1\"]",
+            "type": "Heading",
+            "props": {
+              "text": "About",
+              "level": 1
+            }
+          },
+          {
+            "id": "[\"about\",\"nav\"]",
+            "type": "View",
+            "children": [
+              {
+                "id": "[\"about\",\"l-home\"]",
+                "type": "Link",
+                "props": {
+                  "href": "https://wp.example.test/",
+                  "children": "Home"
+                }
+              }
+            ]
+          },
+          {
+            "id": "[\"about\",\"widget\"]",
+            "type": "View"
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "id": "[\"about\",\"body\"]",
+          "componentType": "View",
+          "sourceRefs": ["about#body"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"about\",\"h1\"]",
+          "componentType": "Heading",
+          "sourceRefs": ["about#h1"],
+          "confidence": 1,
+          "props": [
+            {
+              "name": "level",
+              "value": 1,
+              "originalValues": [1]
+            }
+          ],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"about\",\"nav\"]",
+          "componentType": "Nav",
+          "sourceRefs": ["about#nav"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"about\",\"l-home\"]",
+          "componentType": "Link",
+          "sourceRefs": ["about#l-home"],
+          "confidence": 1,
+          "props": [],
+          "responsive": [],
+          "status": "recognized",
+          "unresolved": null
+        },
+        {
+          "id": "[\"about\",\"widget\"]",
+          "componentType": "View",
+          "sourceRefs": ["about#widget"],
+          "confidence": 0,
+          "props": [],
+          "responsive": [],
+          "status": "unresolved",
+          "unresolved": {
+            "reason": "Unsupported embedded widget.",
+            "sourceRefs": ["about#widget"]
+          }
+        }
+      ]
+    }
+  ],
+  "designTokens": [
+    {
+      "id": "[\"color\",\"color\",\"rgb(255, 0, 0)\"]",
+      "kind": "color",
+      "value": "#ff0000",
+      "originalValues": ["rgb(255, 0, 0)"],
+      "sourceRefs": ["home#p1"]
+    }
+  ],
+  "media": [
+    {
+      "id": "asset-hero",
+      "sourceRefs": ["home#hero"],
+      "originalUrl": "https://wp.example.test/wp-content/uploads/hero.jpg",
+      "asset": {
+        "mediaId": "asset-hero"
+      }
+    },
+    {
+      "id": "inline-data",
+      "sourceRefs": ["home#hero"],
+      "originalUrl": "data:image/png;base64,AA==",
+      "asset": {
+        "mediaId": "inline-data"
+      }
+    },
+    {
+      "id": "anon",
+      "sourceRefs": ["home#hero"],
+      "originalUrl": "https://wp.example.test/x.png",
+      "asset": null
+    }
+  ]
+}

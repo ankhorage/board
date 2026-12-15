@@ -1,21 +1,24 @@
+import { resolve } from 'node:path';
+
 import type { Capability } from '@ankhorage/contracts/capability';
 import type { AnkhCommandDescriptor } from '@ankhorage/contracts/cli';
 
 import type { BoardCliContext, BoardCliRunResult } from './cli/index.js';
 import { createDefaultBoardCommandServices } from './commandServices.js';
-import { renderWebBoardingPlan } from './webInspection.js';
+import { boardWebsiteRecognition } from './features/recognition-boarding/boardWebsiteRecognition.js';
+import { renderRecognitionBoardingPlan } from './features/recognition-boarding/renderRecognitionBoardingPlan.js';
 
-type BoardCommandPath = readonly [string] | readonly ['manifest', 'generate'];
+type BoardCommandPath = readonly ['manifest', 'generate'] | readonly [string];
 
 interface BoardCommandDefinition {
-  readonly path: BoardCommandPath;
   readonly capability: Capability['id'];
+  readonly path: BoardCommandPath;
   readonly summary: string;
 }
 
 interface ResolvedBoardCommand {
-  readonly command: BoardCommandDefinition;
   readonly argv: readonly string[];
+  readonly command: BoardCommandDefinition;
 }
 
 const DEFERRED_NOTE = 'This command surface remains deferred beyond ankhorage/board#2.';
@@ -56,7 +59,7 @@ export function createProviderHandlers() {
   }));
 }
 
-export function resolveBoardCommand(argv: readonly string[]): ResolvedBoardCommand | null {
+export function resolveBoardCommand(argv: readonly string[]): null | ResolvedBoardCommand {
   const sorted = [...BOARD_COMMANDS].sort((left, right) => right.path.length - left.path.length);
 
   for (const command of sorted) {
@@ -103,6 +106,20 @@ async function runWebBoardCommand(
   argv: readonly string[],
   context: BoardCliContext,
 ): Promise<BoardCliRunResult> {
+  const recognition = parseRecognitionArgs(argv);
+  if (recognition.kind === 'error') {
+    context.writeStderr(`${recognition.message}\n`);
+    return { exitCode: 1 };
+  }
+
+  if (recognition.kind === 'ok') {
+    return await runRecognitionBoardCommand(
+      recognition.path,
+      context.services ?? createDefaultBoardCommandServices(context.env),
+      context,
+    );
+  }
+
   const parsed = parseWebCommandArgs(argv);
   if (parsed.kind === 'error') {
     context.writeStderr(`${parsed.message}\n`);
@@ -121,12 +138,99 @@ async function runWebBoardCommand(
   }
 
   const services = context.services ?? createDefaultBoardCommandServices(context.env);
-  const result = await services.inspectWebsite({
-    url: parsed.url,
-  });
+  return await runUrlBoardCommand(parsed.url, services, context);
+}
 
-  context.writeStdout(renderWebBoardingPlan(result.plan));
-  return { exitCode: result.exitCode };
+type ParsedRecognitionArgs =
+  | { readonly kind: 'absent' }
+  | { readonly kind: 'error'; readonly message: string }
+  | { readonly kind: 'ok'; readonly path: string };
+
+/*** Parses `--recognition <file>` with an optional `--plan`; any other argument is rejected. */
+function parseRecognitionArgs(argv: readonly string[]): ParsedRecognitionArgs {
+  const flagIndex = argv.indexOf('--recognition');
+  if (flagIndex === -1) {
+    return { kind: 'absent' };
+  }
+
+  const path = argv[flagIndex + 1];
+  if (path === undefined || path.trim().length === 0 || path.startsWith('--')) {
+    return { kind: 'error', message: 'Usage: ankhorage-board web --recognition <file> [--plan]' };
+  }
+
+  const extra = argv.filter(
+    (token, index) => index !== flagIndex && index !== flagIndex + 1 && token !== '--plan',
+  );
+  return extra.length === 0
+    ? { kind: 'ok', path }
+    : {
+        kind: 'error',
+        message: 'board web --recognition takes a file and optional `--plan` only.',
+      };
+}
+
+/*** Boards a pre-recognized website JSON file without any network or scraper dependency. */
+async function runRecognitionBoardCommand(
+  recognitionPath: string,
+  services: NonNullable<BoardCliContext['services']>,
+  context: BoardCliContext,
+): Promise<BoardCliRunResult> {
+  const filePath = resolve(context.cwd, recognitionPath);
+
+  let text: string;
+  try {
+    text = await services.readRecognitionFile(filePath);
+  } catch {
+    context.writeStderr(`Could not read recognition file: ${recognitionPath}\n`);
+    return { exitCode: 1 };
+  }
+
+  let input: unknown;
+  try {
+    input = JSON.parse(text);
+  } catch {
+    context.writeStderr(`Recognition file is not valid JSON: ${recognitionPath}\n`);
+    return { exitCode: 1 };
+  }
+
+  const result = boardWebsiteRecognition(input);
+  if (!result.ok) {
+    writeRecognitionFailure(result, context);
+    return { exitCode: 1 };
+  }
+
+  context.writeStdout(renderRecognitionBoardingPlan(result.plan));
+  return {
+    exitCode: result.plan.diagnostics.some((diagnostic) => diagnostic.severity === 'error') ? 1 : 0,
+  };
+}
+
+/*** Boards a URL through the released scraper and Rules Design recognition pipeline. */
+async function runUrlBoardCommand(
+  url: string,
+  services: NonNullable<BoardCliContext['services']>,
+  context: BoardCliContext,
+): Promise<BoardCliRunResult> {
+  const result = await services.boardWebsiteUrl(url);
+  if (!result.ok) {
+    writeRecognitionFailure(result, context);
+    return { exitCode: 1 };
+  }
+
+  context.writeStdout(renderRecognitionBoardingPlan(result.plan));
+  return {
+    exitCode: result.plan.diagnostics.some((diagnostic) => diagnostic.severity === 'error') ? 1 : 0,
+  };
+}
+
+/*** Emits structured diagnostics for a rejected URL or recognition document without throwing. */
+function writeRecognitionFailure(
+  result: Extract<ReturnType<typeof boardWebsiteRecognition>, { readonly ok: false }>,
+  context: BoardCliContext,
+): void {
+  context.writeStderr(
+    `${JSON.stringify({ diagnostics: result.diagnostics, message: result.message })}\n`,
+  );
 }
 
 function matchesPath(path: readonly string[], argv: readonly string[]): boolean {
@@ -137,7 +241,7 @@ function matchesPath(path: readonly string[], argv: readonly string[]): boolean 
   return path.every((segment, index) => argv[index] === segment);
 }
 
-function readExactSourceArg(argv: readonly string[]): string | null {
+function readExactSourceArg(argv: readonly string[]): null | string {
   if (argv.length !== 1) {
     return null;
   }
@@ -160,7 +264,7 @@ function renderUsageError(command: BoardCommandDefinition): string {
 
 type ParsedWebCommandArgs =
   | {
-      readonly createProject: string | null;
+      readonly createProject: null | string;
       readonly kind: 'ok';
       readonly url: string;
     }
@@ -170,8 +274,8 @@ type ParsedWebCommandArgs =
     };
 
 function parseWebCommandArgs(argv: readonly string[]): ParsedWebCommandArgs {
-  let createProject: string | null = null;
-  let sourceUrl: string | null = null;
+  let createProject: null | string = null;
+  let sourceUrl: null | string = null;
 
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index];

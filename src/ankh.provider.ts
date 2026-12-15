@@ -1,6 +1,7 @@
 import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 
 import packageJson from '../package.json';
+
 import { CAPABILITIES } from './capabilities/index.js';
 import { createProviderHandlers, createProviderManifestCommands } from './commands.js';
 import { createProviderPlanningHandlers } from './planning.js';

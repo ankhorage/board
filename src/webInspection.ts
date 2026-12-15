@@ -12,20 +12,20 @@ const MAX_OBSERVED_LINKS = 25;
 const MAX_TEXT_ITEMS = 12;
 
 interface ExtractedWebsiteSignals {
-  readonly description?: string;
   readonly headings: readonly string[];
   readonly observedLinks: readonly WebBoardingObservedLink[];
   readonly sections: readonly string[];
+  readonly description?: string;
   readonly title?: string;
 }
 
-type BoardFetch = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
+type BoardFetch = (input: Request | string | URL, init?: RequestInit) => Promise<Response>;
 
 export interface InspectWebsiteOptions {
-  readonly extractWebsiteSignals?: (html: string, fetchedUrl: URL) => ExtractedWebsiteSignals;
   readonly fetchImplementation?: BoardFetch;
   readonly maxResponseBytes?: number;
   readonly timeoutMs?: number;
+  readonly extractWebsiteSignals?: (html: string, fetchedUrl: URL) => ExtractedWebsiteSignals;
 }
 
 export interface InspectWebsiteResult {
@@ -232,7 +232,7 @@ async function readResponseText(response: Response, maxResponseBytes: number): P
 
 function readStreamChunk(
   value: unknown,
-): { readonly done: true } | { readonly done: false; readonly value: Uint8Array } {
+): { readonly done: false; readonly value: Uint8Array } | { readonly done: true } {
   if (!isRecord(value) || typeof value.done !== 'boolean') {
     throw new Error('Invalid response stream chunk.');
   }
@@ -299,10 +299,10 @@ function createFailureResult(
 
 function createPlan(args: {
   readonly diagnostics: readonly WebBoardingDiagnostic[];
-  readonly fetchedUrl?: URL;
   readonly observedLinks: readonly WebBoardingObservedLink[];
   readonly route: WebBoardingRoute;
   readonly sourceUrl: URL;
+  readonly fetchedUrl?: URL;
   readonly title?: string;
 }): WebBoardingPlan {
   const suggestedName = createSuggestedName(args.title, args.sourceUrl);
@@ -327,10 +327,10 @@ function createPlan(args: {
 }
 
 function createRoute(args: {
-  readonly description?: string;
   readonly fetchedUrl: URL;
   readonly headings: readonly string[];
   readonly sections: readonly string[];
+  readonly description?: string;
   readonly title?: string;
 }): WebBoardingRoute {
   return {

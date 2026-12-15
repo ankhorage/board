@@ -2,8 +2,8 @@ import type { BoardCliContext } from '../src/cli/index.js';
 import type { BoardCommandServices } from '../src/commandServices.js';
 
 export interface BufferedContext extends BoardCliContext {
-  readonly stdout: string;
   readonly stderr: string;
+  readonly stdout: string;
 }
 
 export function createBufferedContext(
@@ -61,6 +61,19 @@ export function createStubBoardCommandServices(
     }),
 ): BoardCommandServices {
   return {
+    boardWebsiteUrl: () =>
+      Promise.resolve({
+        diagnostics: [
+          {
+            code: 'website-recognition-unavailable',
+            message: 'No website boarding stubbed.',
+            severity: 'error',
+          },
+        ],
+        message: 'Could not crawl and recognize the requested website URL.',
+        ok: false,
+      }),
     inspectWebsite: implementation,
+    readRecognitionFile: () => Promise.reject(new Error('No recognition file stubbed.')),
   };
 }

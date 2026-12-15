@@ -10,10 +10,10 @@ import {
 export interface BoardCliContext {
   readonly cwd: string;
   readonly env: Readonly<Record<string, string | undefined>>;
-  readonly services?: BoardCommandServices;
   readonly version: string;
-  writeStdout(text: string): void;
+  readonly services?: BoardCommandServices;
   writeStderr(text: string): void;
+  writeStdout(text: string): void;
 }
 
 export interface BoardCliRunResult {

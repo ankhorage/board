@@ -1,10 +1,12 @@
-import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 import { describe, expect, it } from 'bun:test';
+
+import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 
 import packageJson from '../package.json';
 import provider from '../src/ankh.provider.js';
 import { CAPABILITIES } from '../src/capabilities/index.js';
 import { BOARD_COMMANDS, runBoardCommand } from '../src/commands.js';
+
 import { createBufferedContext } from './testSupport.js';
 
 describe('board provider', () => {
