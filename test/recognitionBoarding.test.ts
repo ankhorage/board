@@ -1,8 +1,10 @@
-import { parseAppManifest, type UiNode } from '@ankhorage/contracts';
-import type { WebsiteRecognitionDocument } from '@ankhorage/contracts/website';
 import { describe, expect, it } from 'bun:test';
 
+import { parseAppManifest, type UiNode } from '@ankhorage/contracts';
+import type { WebsiteRecognitionDocument } from '@ankhorage/contracts/website';
+
 import { boardWebsiteRecognition, renderRecognitionBoardingPlan } from '../src/index.js';
+
 import fixture from './fixtures/wordpress-recognition.json';
 
 function readFixture(): WebsiteRecognitionDocument {
@@ -34,21 +36,21 @@ function diagnosticsFor(code: string) {
 }
 
 describe('boardWebsiteRecognition screens and navigation', () => {
-  it('produces a valid AppManifest with one screen per page and unchanged trees', () => {
+  it('produces a valid AppManifest with one screen per page and canonical ZORA props', () => {
     const document = readFixture();
     const plan = board(document);
 
     expect(parseAppManifest(plan.manifest).ok).toBe(true);
     expect(Object.keys(plan.manifest.screens)).toEqual(['home', 'about']);
-    expect(plan.manifest.screens.home?.root).toEqual(document.pages[0]?.root);
-    expect(plan.manifest.screens.about?.root).toEqual(document.pages[1]?.root);
+    expect(plan.manifest.screens.home?.root.props).toEqual(document.pages[0]?.root.props);
+    expect(plan.manifest.screens.about?.root.props).toEqual(document.pages[1]?.root.props);
   });
 
   it('keeps the Grid with three Cards', () => {
     const grid = child(homeRoot(), 'Grid');
 
     expect(grid?.children?.map((card) => card.type)).toEqual(['Card', 'Card', 'Card']);
-    expect(grid?.props).toEqual({ columns: 3, gap: 16 });
+    expect(grid?.props).toEqual({ cols: 3, gap: 16 });
   });
 
   it('keeps the red inline span, heading level and image source', () => {
@@ -56,7 +58,7 @@ describe('boardWebsiteRecognition screens and navigation', () => {
 
     expect(child(root, 'RichText')?.props?.html).toContain('rgb(255, 0, 0)');
     expect(child(root, 'Heading')?.props?.level).toBe(1);
-    expect(child(root, 'Image')?.props?.src).toBe(
+    expect(child(root, 'Image')?.props?.source).toBe(
       'https://wp.example.test/wp-content/uploads/hero.jpg',
     );
   });
@@ -69,6 +71,31 @@ describe('boardWebsiteRecognition screens and navigation', () => {
         { label: 'About', name: 'about', path: '/about/', screenId: 'about' },
       ],
       type: 'stack',
+    });
+  });
+
+  it('binds resolvable internal Links to the released Navigator capability', () => {
+    expect(board(readFixture()).manifest).toMatchObject({
+      dataBindings: {
+        '["home","l-about"]': {
+          componentType: 'Link',
+          events: {
+            press: [
+              {
+                target: {
+                  capability: 'navigator.navigate',
+                  input: { route: { kind: 'literal', value: 'about' } },
+                },
+              },
+            ],
+          },
+        },
+      },
+      requires: {
+        capabilities: [
+          { capability: 'navigator.navigate', provider: { packageName: '@ankhorage/navigator' } },
+        ],
+      },
     });
   });
 });
@@ -183,6 +210,28 @@ describe('boardWebsiteRecognition input validation', () => {
     ['duplicate page ids', { ...duplicated, pages: [...duplicated.pages, ...duplicated.pages] }],
     ['a relative site url', { ...readFixture(), site: { id: 'wp', url: '/relative' } }],
   ])('rejects %s without producing a draft', (_name, input) => {
-    expect(boardWebsiteRecognition(input).ok).toBe(false);
+    const result = boardWebsiteRecognition(input);
+
+    expect(result).toMatchObject({
+      diagnostics: [{ code: 'recognition-invalid', severity: 'error' }],
+      ok: false,
+    });
+  });
+
+  it('reports components missing from published ZORA metadata without throwing', () => {
+    const document = readFixture();
+    const [home, ...pages] = document.pages;
+    const plan = board({
+      ...document,
+      pages: [{ ...home, root: { ...home?.root, type: 'UnsupportedWidget' } }, ...pages],
+    });
+
+    expect(plan.diagnostics).toContainEqual({
+      code: 'component-unsupported',
+      message: 'ZORA has no published metadata for component UnsupportedWidget.',
+      nodeId: '["home","body"]',
+      pageId: 'home',
+      severity: 'error',
+    });
   });
 });

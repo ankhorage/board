@@ -11,19 +11,71 @@ function createScreenName(page: WebsitePageRecognition): string {
     return 'Home';
   }
 
-  const words = decodeURIComponent(segment).replaceAll(/[-_]+/gu, ' ').trim();
+  const words = decodeRecognitionSegment(segment).replaceAll(/[-_]+/gu, ' ').trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/*** Maps every recognized page to a `ScreenSpec` that keeps the page id and the recognized UiNode tree untouched. */
+/*** Decodes a route segment when it is valid URI syntax, retaining malformed source text verbatim. */
+function decodeRecognitionSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
+/*** Maps every recognized page to a `ScreenSpec` with stable ids and canonical ZORA prop names. */
 export function createRecognitionScreens(
   pages: readonly WebsitePageRecognition[],
 ): AppManifest['screens'] {
   const screens: readonly ScreenSpec[] = pages.map((page) => ({
     id: page.id,
     name: createScreenName(page),
-    root: page.root,
+    root: mapRecognitionNode(page.root),
   }));
 
   return Object.fromEntries(screens.map((screen) => [screen.id, screen]));
+}
+
+/*** Normalizes the released recognition aliases to the corresponding published ZORA prop names. */
+function mapRecognitionNode(node: ScreenSpec['root']): ScreenSpec['root'] {
+  const props = node.props === undefined ? undefined : mapRecognitionProps(node.type, node.props);
+
+  return {
+    ...node,
+    ...(props === undefined ? {} : { props }),
+    ...(node.children === undefined
+      ? {}
+      : { children: node.children.map((child) => mapRecognitionNode(child)) }),
+  };
+}
+
+/*** Maps only recognition aliases whose ZORA equivalents are explicitly published. */
+function mapRecognitionProps(
+  type: string,
+  props: Readonly<Record<string, unknown>>,
+): Record<string, unknown> {
+  const aliases: Readonly<Record<string, string>> =
+    type === 'Grid'
+      ? { columns: 'cols' }
+      : type === 'Image'
+        ? { src: 'source' }
+        : type === 'Button'
+          ? { label: 'children' }
+          : {};
+
+  return Object.fromEntries(
+    Object.entries(props).map(([name, value]) => [mapRecognitionPropName(name, aliases), value]),
+  );
+}
+
+/*** Resolves one explicitly supported recognition prop alias without dynamic registry access. */
+function mapRecognitionPropName(name: string, aliases: Readonly<Record<string, string>>): string {
+  return name === 'columns'
+    ? (aliases.columns ?? name)
+    : name === 'src'
+      ? (aliases.src ?? name)
+      : name === 'label'
+        ? (aliases.label ?? name)
+        : name;
 }

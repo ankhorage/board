@@ -2,4 +2,4 @@
 '@ankhorage/board': minor
 ---
 
-Board pre-recognized `WebsiteRecognitionDocument` JSON into a reviewable `AppManifest` draft. Add `board web --recognition <file>` and the `boardWebsiteRecognition` API, which map recognized pages to `ScreenSpec` screens and routes, keep stable ids, props, layouts and media, retain provenance, and report unsupported, unresolved or unbound content as diagnostics. Raise the `@ankhorage/contracts` range to `^28.7.1`.
+Board website URLs through the released Scraper and Rules Design recognition pipeline, and board pre-recognized `WebsiteRecognitionDocument` JSON into a reviewable `AppManifest` draft. Add `board web --recognition <file>`, `boardWebsiteRecognition`, and `boardWebsiteUrlAsync`; validate recognized trees against published ZORA metadata; bind supported internal Links through Navigator; retain stable ids and provenance; and emit controlled diagnostics for invalid, unsupported, unresolved, or unbound content. Synchronize the canonical Bun policy and add the released Scraper, Rules Design, and ZORA dependencies.

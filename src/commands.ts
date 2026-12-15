@@ -7,19 +7,18 @@ import type { BoardCliContext, BoardCliRunResult } from './cli/index.js';
 import { createDefaultBoardCommandServices } from './commandServices.js';
 import { boardWebsiteRecognition } from './features/recognition-boarding/boardWebsiteRecognition.js';
 import { renderRecognitionBoardingPlan } from './features/recognition-boarding/renderRecognitionBoardingPlan.js';
-import { renderWebBoardingPlan } from './webInspection.js';
 
-type BoardCommandPath = readonly [string] | readonly ['manifest', 'generate'];
+type BoardCommandPath = readonly ['manifest', 'generate'] | readonly [string];
 
 interface BoardCommandDefinition {
-  readonly path: BoardCommandPath;
   readonly capability: Capability['id'];
+  readonly path: BoardCommandPath;
   readonly summary: string;
 }
 
 interface ResolvedBoardCommand {
-  readonly command: BoardCommandDefinition;
   readonly argv: readonly string[];
+  readonly command: BoardCommandDefinition;
 }
 
 const DEFERRED_NOTE = 'This command surface remains deferred beyond ankhorage/board#2.';
@@ -60,7 +59,7 @@ export function createProviderHandlers() {
   }));
 }
 
-export function resolveBoardCommand(argv: readonly string[]): ResolvedBoardCommand | null {
+export function resolveBoardCommand(argv: readonly string[]): null | ResolvedBoardCommand {
   const sorted = [...BOARD_COMMANDS].sort((left, right) => right.path.length - left.path.length);
 
   for (const command of sorted) {
@@ -139,12 +138,7 @@ async function runWebBoardCommand(
   }
 
   const services = context.services ?? createDefaultBoardCommandServices(context.env);
-  const result = await services.inspectWebsite({
-    url: parsed.url,
-  });
-
-  context.writeStdout(renderWebBoardingPlan(result.plan));
-  return { exitCode: result.exitCode };
+  return await runUrlBoardCommand(parsed.url, services, context);
 }
 
 type ParsedRecognitionArgs =
@@ -201,7 +195,7 @@ async function runRecognitionBoardCommand(
 
   const result = boardWebsiteRecognition(input);
   if (!result.ok) {
-    context.writeStderr(`${result.message}\n`);
+    writeRecognitionFailure(result, context);
     return { exitCode: 1 };
   }
 
@@ -209,6 +203,34 @@ async function runRecognitionBoardCommand(
   return {
     exitCode: result.plan.diagnostics.some((diagnostic) => diagnostic.severity === 'error') ? 1 : 0,
   };
+}
+
+/*** Boards a URL through the released scraper and Rules Design recognition pipeline. */
+async function runUrlBoardCommand(
+  url: string,
+  services: NonNullable<BoardCliContext['services']>,
+  context: BoardCliContext,
+): Promise<BoardCliRunResult> {
+  const result = await services.boardWebsiteUrl(url);
+  if (!result.ok) {
+    writeRecognitionFailure(result, context);
+    return { exitCode: 1 };
+  }
+
+  context.writeStdout(renderRecognitionBoardingPlan(result.plan));
+  return {
+    exitCode: result.plan.diagnostics.some((diagnostic) => diagnostic.severity === 'error') ? 1 : 0,
+  };
+}
+
+/*** Emits structured diagnostics for a rejected URL or recognition document without throwing. */
+function writeRecognitionFailure(
+  result: Extract<ReturnType<typeof boardWebsiteRecognition>, { readonly ok: false }>,
+  context: BoardCliContext,
+): void {
+  context.writeStderr(
+    `${JSON.stringify({ diagnostics: result.diagnostics, message: result.message })}\n`,
+  );
 }
 
 function matchesPath(path: readonly string[], argv: readonly string[]): boolean {
@@ -219,7 +241,7 @@ function matchesPath(path: readonly string[], argv: readonly string[]): boolean 
   return path.every((segment, index) => argv[index] === segment);
 }
 
-function readExactSourceArg(argv: readonly string[]): string | null {
+function readExactSourceArg(argv: readonly string[]): null | string {
   if (argv.length !== 1) {
     return null;
   }
@@ -242,7 +264,7 @@ function renderUsageError(command: BoardCommandDefinition): string {
 
 type ParsedWebCommandArgs =
   | {
-      readonly createProject: string | null;
+      readonly createProject: null | string;
       readonly kind: 'ok';
       readonly url: string;
     }
@@ -252,8 +274,8 @@ type ParsedWebCommandArgs =
     };
 
 function parseWebCommandArgs(argv: readonly string[]): ParsedWebCommandArgs {
-  let createProject: string | null = null;
-  let sourceUrl: string | null = null;
+  let createProject: null | string = null;
+  let sourceUrl: null | string = null;
 
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index];

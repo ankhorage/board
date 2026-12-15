@@ -4,6 +4,36 @@ type ParseResult =
   | { readonly document: WebsiteRecognitionDocument; readonly ok: true }
   | { readonly message: string; readonly ok: false };
 
+/*** Checks that an absolute URL string parses. */
+function isAbsoluteUrl(value: string): boolean {
+  return URL.canParse(value);
+}
+
+/*** Validates untrusted JSON as a `WebsiteRecognitionDocument` with an explicit failure message. */
+export function parseWebsiteRecognitionDocument(input: unknown): ParseResult {
+  if (!isRecognitionDocument(input)) {
+    return {
+      message:
+        'Input is not a WebsiteRecognitionDocument (schemaVersion 1) with well-formed site, pages, nodes and media.',
+      ok: false,
+    };
+  }
+
+  if (!isAbsoluteUrl(input.site.url)) {
+    return { message: 'Recognition site.url must be an absolute URL.', ok: false };
+  }
+
+  if (input.pages.length === 0) {
+    return { message: 'Recognition document contains no pages to board.', ok: false };
+  }
+
+  const pageIds = input.pages.map((page) => page.id);
+  if (new Set(pageIds).size !== pageIds.length) {
+    return { message: 'Recognition page ids must be unique.', ok: false };
+  }
+
+  return { document: input, ok: true };
+}
 /*** Narrows unknown input to a plain object without trusting its keys. */
 function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -72,35 +102,4 @@ function isRecognitionDocument(value: unknown): value is WebsiteRecognitionDocum
     Array.isArray(value.pages) &&
     value.pages.every(isPageRecognition)
   );
-}
-
-/*** Checks that an absolute URL string parses. */
-function isAbsoluteUrl(value: string): boolean {
-  return URL.canParse(value);
-}
-
-/*** Validates untrusted JSON as a `WebsiteRecognitionDocument` with an explicit failure message. */
-export function parseWebsiteRecognitionDocument(input: unknown): ParseResult {
-  if (!isRecognitionDocument(input)) {
-    return {
-      message:
-        'Input is not a WebsiteRecognitionDocument (schemaVersion 1) with well-formed site, pages, nodes and media.',
-      ok: false,
-    };
-  }
-
-  if (!isAbsoluteUrl(input.site.url)) {
-    return { message: 'Recognition site.url must be an absolute URL.', ok: false };
-  }
-
-  if (input.pages.length === 0) {
-    return { message: 'Recognition document contains no pages to board.', ok: false };
-  }
-
-  const pageIds = input.pages.map((page) => page.id);
-  if (new Set(pageIds).size !== pageIds.length) {
-    return { message: 'Recognition page ids must be unique.', ok: false };
-  }
-
-  return { document: input, ok: true };
 }

@@ -11,9 +11,9 @@ import type {
 export interface RecognitionBoardingDiagnostic {
   readonly code: string;
   readonly message: string;
+  readonly severity: 'error' | 'info' | 'warning';
   readonly nodeId?: string;
   readonly pageId?: string;
-  readonly severity: 'error' | 'info' | 'warning';
   readonly sourceRefs?: readonly string[];
 }
 
@@ -59,5 +59,9 @@ export interface RecognitionBoardingPlan {
 
 /*** Outcome of boarding unvalidated recognition input. */
 export type RecognitionBoardingResult =
-  | { readonly message: string; readonly ok: false }
+  | {
+      readonly diagnostics: readonly RecognitionBoardingDiagnostic[];
+      readonly message: string;
+      readonly ok: false;
+    }
   | { readonly ok: true; readonly plan: RecognitionBoardingPlan };
