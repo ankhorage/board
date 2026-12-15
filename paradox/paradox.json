@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.3",
+      "value": "v0.5.0",
       "color": "cb3837"
     },
     {
@@ -72,7 +72,7 @@
     {
       "area": "examples",
       "title": "Website-source boarding",
-      "description": "Website-source boarding\n\n`@ankhorage/board` inspects a single public website URL and emits a\ndeterministic `WebBoardingPlan` JSON document through its standalone CLI.\n\nCurrent standalone commands are `board web <url>`, `board web <url> --plan`,\n`board openapi <source>`, and `board manifest generate <source>`. Root\nplanning is available through `ankh plan board web <url>` and produces a\ngeneric `AnkhCommandPlan` without calling Board execution handlers.\n\nProject creation, crawling, and root CLI sugar remain deferred.",
+      "description": "Website-source boarding\n\n`@ankhorage/board` inspects a single public website URL and emits a\ndeterministic `WebBoardingPlan` JSON document through its standalone CLI.\n\nCurrent standalone commands are `board web <url>`, `board web <url> --plan`,\n`board openapi <source>`, and `board manifest generate <source>`. Root\nplanning is available through `ankh plan board web <url>` and produces a\ngeneric `AnkhCommandPlan` without calling Board execution handlers.\n\n`board web --recognition <file>` boards a pre-recognized\n`WebsiteRecognitionDocument` JSON file offline into a reviewable\n`AppManifest` draft with provenance and explicit diagnostics for anything\nthat cannot be represented. The same capability is available as\n`boardWebsiteRecognition` from the package entrypoint. Running a Scraper or\nrecognition pipeline, project creation, crawling, and root CLI sugar remain\ndeferred.",
       "language": "ts",
       "code": "await runCli(['--help']);",
       "sourcePath": "examples/website-source-boarding/index.ts",
@@ -145,7 +145,8 @@
       "dependencies": [
         "src/cli/index.ts",
         "src/commandServices.ts",
-        "src/webInspection.ts"
+        "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts"
       ],
       "exports": [
         "BOARD_COMMANDS",
@@ -159,6 +160,8 @@
       "path": "src/commandServices.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "src/types/recognitionBoarding.ts",
         "src/webInspection.ts"
       ],
       "exports": [
@@ -167,10 +170,157 @@
       ]
     },
     {
+      "path": "src/constants/recognitionBoarding.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RECOGNITION_MANIFEST_SCAFFOLD",
+        "RECOGNITION_MEDIA_ASSET_KINDS",
+        "RECOGNITION_UNBOUND_INTERACTION_TYPES"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/recognitionBoarding.ts",
+        "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "src/features/recognition-boarding/createRecognitionBindings.ts",
+        "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "src/features/recognition-boarding/createRecognitionNavigator.ts",
+        "src/features/recognition-boarding/createRecognitionProvenance.ts",
+        "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "boardWebsiteRecognition"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "boardWebsiteUrlAsync"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/recognitionBoarding.ts",
+        "src/features/recognition-boarding/normalizeRecognitionUrl.ts",
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "collectRecognitionDiagnostics"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/createRecognitionBindings.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition-boarding/normalizeRecognitionUrl.ts"
+      ],
+      "exports": [
+        "createRecognitionBindings"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/createRecognitionMedia.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/recognitionBoarding.ts",
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "createRecognitionMedia"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/createRecognitionNavigator.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/recognition-boarding/normalizeRecognitionUrl.ts"
+      ],
+      "exports": [
+        "createRecognitionNavigator"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/createRecognitionProvenance.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "createRecognitionProvenance"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/createRecognitionScreens.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createRecognitionScreens"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/normalizeRecognitionUrl.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "normalizeRecognitionUrl"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "parseWebsiteRecognitionDocument"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "renderRecognitionBoardingPlan"
+      ]
+    },
+    {
+      "path": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/recognitionBoarding.ts"
+      ],
+      "exports": [
+        "validateRecognitionComponents"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
-      "exports": []
+      "exports": [
+        "boardWebsiteRecognition",
+        "boardWebsiteUrlAsync",
+        "RecognitionBoardingDiagnostic",
+        "RecognitionBoardingNodeProvenance",
+        "RecognitionBoardingPlan",
+        "RecognitionBoardingProvenance",
+        "RecognitionBoardingResult",
+        "RecognitionBoardingScreenProvenance",
+        "renderRecognitionBoardingPlan"
+      ]
     },
     {
       "path": "src/planning.ts",
@@ -181,6 +331,19 @@
       ],
       "exports": [
         "createProviderPlanningHandlers"
+      ]
+    },
+    {
+      "path": "src/types/recognitionBoarding.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RecognitionBoardingDiagnostic",
+        "RecognitionBoardingNodeProvenance",
+        "RecognitionBoardingPlan",
+        "RecognitionBoardingProvenance",
+        "RecognitionBoardingResult",
+        "RecognitionBoardingScreenProvenance"
       ]
     },
     {
@@ -234,6 +397,8 @@
       "dependencies": [
         "package.json",
         "src/cli/index.ts",
+        "src/index.ts",
+        "test/fixtures/wordpress-recognition.json",
         "test/testSupport.ts"
       ],
       "exports": []
@@ -243,9 +408,16 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/commands.ts",
-        "src/webInspection.ts",
+        "src/index.ts",
+        "test/fixtures/wordpress-recognition.json",
         "test/testSupport.ts"
       ],
+      "exports": []
+    },
+    {
+      "path": "test/fixtures/wordpress-recognition.json",
+      "isEntrypoint": false,
+      "dependencies": [],
       "exports": []
     },
     {
@@ -263,6 +435,15 @@
       "dependencies": [
         "src/ankh.provider.ts",
         "src/capabilities/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/recognitionBoarding.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts",
+        "test/fixtures/wordpress-recognition.json"
       ],
       "exports": []
     },
@@ -289,7 +470,476 @@
       "exports": []
     }
   ],
-  "exports": [],
+  "exports": [
+    {
+      "name": "boardWebsiteRecognition",
+      "title": null,
+      "description": "Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecognitionBoardingResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: unknown) => RecognitionBoardingResult",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "unknown",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "RecognitionBoardingResult",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "boardWebsiteUrlAsync",
+      "title": null,
+      "description": "Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecognitionBoardingResult"
+      ],
+      "signatures": [
+        {
+          "label": "(url: string) => Promise<RecognitionBoardingResult>",
+          "parameters": [
+            {
+              "name": "url",
+              "type": "string",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<RecognitionBoardingResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionBoardingDiagnostic",
+      "title": null,
+      "description": "One actionable finding about content that could not be mapped faithfully.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognitionBoarding.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognitionBoarding.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "nodeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pageId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "severity",
+          "kind": "property",
+          "type": "\"error\" | \"info\" | \"warning\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sourceRefs",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionBoardingNodeProvenance",
+      "title": null,
+      "description": "Round-trip identity of one mapped UiNode back to its recognition and source evidence.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognitionBoarding.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognitionBoarding.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "componentType",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "confidence",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "nodeId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "responsive",
+          "kind": "property",
+          "type": "readonly WebsiteResponsiveVariant[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sourceRefs",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "\"recognized\" | \"unresolved\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionBoardingPlan",
+      "title": null,
+      "description": "Reviewable app draft produced from a pre-recognized website document.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognitionBoarding.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognitionBoarding.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecognitionBoardingDiagnostic",
+        "RecognitionBoardingProvenance"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "type": "readonly RecognitionBoardingDiagnostic[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"recognition-boarding-plan\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "manifest",
+          "kind": "property",
+          "type": "AppManifest",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provenance",
+          "kind": "property",
+          "type": "RecognitionBoardingProvenance",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "version",
+          "kind": "property",
+          "type": "1",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionBoardingProvenance",
+      "title": null,
+      "description": "Recognition evidence retained for debugging because AppManifest has no slot for it.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognitionBoarding.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognitionBoarding.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecognitionBoardingScreenProvenance"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "designTokens",
+          "kind": "property",
+          "type": "readonly WebsiteDesignToken[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "documentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "media",
+          "kind": "property",
+          "type": "readonly WebsiteRecognizedMedia[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observedDocumentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "recognizedAt",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "screens",
+          "kind": "property",
+          "type": "readonly RecognitionBoardingScreenProvenance[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "site",
+          "kind": "property",
+          "type": "WebsiteSite",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "WebsiteSource",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionBoardingResult",
+      "title": null,
+      "description": "Outcome of boarding unvalidated recognition input.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/recognitionBoarding.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognitionBoarding.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RecognitionBoardingScreenProvenance",
+      "title": null,
+      "description": "Round-trip identity of one mapped screen.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/recognitionBoarding.ts",
+      "sourceLocation": {
+        "filePath": "src/types/recognitionBoarding.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecognitionBoardingNodeProvenance"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "nodes",
+          "kind": "property",
+          "type": "readonly RecognitionBoardingNodeProvenance[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "pageId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "screenId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "renderRecognitionBoardingPlan",
+      "title": null,
+      "description": "Renders a boarding plan as deterministic, newline-terminated JSON.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RecognitionBoardingPlan"
+      ],
+      "signatures": [
+        {
+          "label": "(plan: RecognitionBoardingPlan) => string",
+          "parameters": [
+            {
+              "name": "plan",
+              "type": "RecognitionBoardingPlan",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "string",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
   "components": [],
   "sourceFunctions": [
     {
@@ -343,7 +993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 41,
+        "line": 44,
         "column": 1
       }
     },
@@ -354,7 +1004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 49,
+        "line": 52,
         "column": 1
       }
     },
@@ -365,7 +1015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 59,
+        "line": 62,
         "column": 1
       }
     },
@@ -376,7 +1026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 74,
+        "line": 77,
         "column": 1
       }
     },
@@ -387,7 +1037,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 102,
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseRecognitionArgs",
+      "description": "Parses `--recognition <file>` with an optional `--plan`; any other argument is rejected.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/commands.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "runRecognitionBoardCommand",
+      "description": "Boards a pre-recognized website JSON file without any network or scraper dependency.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/commands.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "runUrlBoardCommand",
+      "description": "Boards a URL through the released scraper and Rules Design recognition pipeline.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/commands.ts",
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeRecognitionFailure",
+      "description": "Emits structured diagnostics for a rejected URL or recognition document without throwing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/commands.ts",
+        "line": 227,
         "column": 1
       }
     },
@@ -398,7 +1092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 132,
+        "line": 236,
         "column": 1
       }
     },
@@ -409,7 +1103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 140,
+        "line": 244,
         "column": 1
       }
     },
@@ -420,7 +1114,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 153,
+        "line": 257,
         "column": 1
       }
     },
@@ -431,7 +1125,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commands.ts",
-        "line": 172,
+        "line": 276,
         "column": 1
       }
     },
@@ -442,7 +1136,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commandServices.ts",
-        "line": 13,
+        "line": 18,
         "column": 1
       }
     },
@@ -453,7 +1147,546 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/commandServices.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSlug",
+      "description": "Derives a stable app slug from the source host name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "boardWebsiteRecognition",
+      "description": "Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecognitionManifest",
+      "description": "Creates the complete manifest draft from the recognized source and canonical component mappings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "createManifestFailure",
+      "description": "Converts a contracts-level manifest parse failure into controlled boarding diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "boardWebsiteUrlAsync",
+      "description": "Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "toDiagnosticMessage",
+      "description": "Produces a non-sensitive diagnostic from an unavailable crawler or recognition pipeline.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "flattenTree",
+      "description": "Flattens a UiNode tree in document order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "diagnoseUnresolved",
+      "description": "Reports a source node the recognizer could not map, so it never disappears silently.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "diagnoseRepresentation",
+      "description": "Reports behavior the draft cannot represent: substituted components, viewport variants and unbound interactions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "diagnoseLink",
+      "description": "Reports a same-site link whose target page was not recognized.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "diagnosePage",
+      "description": "Reports every page-level finding: incompleteness, per-node mapping gaps and unknown tree nodes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "diagnoseDocument",
+      "description": "Reports document-level content that has no AppManifest destination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 153,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectRecognitionDiagnostics",
+      "description": "Collects deterministic, document-ordered diagnostics for everything the draft could not represent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecognitionBindings",
+      "description": "Connects same-site ZORA Link presses to the released Navigator action capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionBindings.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectLinks",
+      "description": "Collects every UiNode in document order without changing the recognized tree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionBindings.ts",
         "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "isObservedMedia",
+      "description": "Narrows a retained `media` prop entry to its url and kind.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectObservedMediaKinds",
+      "description": "Collects the observed media kind for each URL from the `media` props the recognition retained on its nodes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapMedia",
+      "description": "Maps one recognized media entry to an asset, or explains why it stays only in the node props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecognitionMedia",
+      "description": "Builds the app media pool from recognized media that already carry an app asset reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecognitionNavigator",
+      "description": "Builds one stack route per recognized page, labelled by the observed navigation entry that targets it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionNavigator.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecognitionProvenance",
+      "description": "Retains source identity, confidence, responsive variants, tokens and media so a draft can be traced back.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionProvenance.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "createScreenName",
+      "description": "Derives a readable screen name from the last path segment of a page.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodeRecognitionSegment",
+      "description": "Decodes a route segment when it is valid URI syntax, retaining malformed source text verbatim.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecognitionScreens",
+      "description": "Maps every recognized page to a `ScreenSpec` with stable ids and canonical ZORA prop names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapRecognitionNode",
+      "description": "Normalizes the released recognition aliases to the corresponding published ZORA prop names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapRecognitionProps",
+      "description": "Maps only recognition aliases whose ZORA equivalents are explicitly published.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapRecognitionPropName",
+      "description": "Resolves one explicitly supported recognition prop alias without dynamic registry access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeRecognitionUrl",
+      "description": "Normalizes a URL for page identity comparison by dropping the hash and a trailing slash; unparseable input is kept as-is.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/normalizeRecognitionUrl.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAbsoluteUrl",
+      "description": "Checks that an absolute URL string parses.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseWebsiteRecognitionDocument",
+      "description": "Validates untrusted JSON as a `WebsiteRecognitionDocument` with an explicit failure message.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "isObject",
+      "description": "Narrows unknown input to a plain object without trusting its keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": "Checks that a value is a non-empty string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStringArray",
+      "description": "Checks that a value is an array of strings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecognizedProp",
+      "description": "Checks one retained prop entry by the name Board reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "isResponsiveVariant",
+      "description": "Checks one viewport-specific variant and its retained props.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNavigationItem",
+      "description": "Checks one observed navigation entry by the fields Board reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecognizedMedia",
+      "description": "Checks one recognized media entry and its optional app asset reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecognizedNode",
+      "description": "Checks the recognized-node metadata shape Board consumes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "isUiTree",
+      "description": "Checks a recursive UiNode tree for the identity fields Board relies on.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPageRecognition",
+      "description": "Checks one recognized page, its root UiNode tree and its node metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasDocumentIdentity",
+      "description": "Checks the site identity and the document metadata strings Board reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecognitionDocument",
+      "description": "Checks the document-level fields Board reads, including every navigation, media and page entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "line": 148,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderRecognitionBoardingPlan",
+      "description": "Renders a boarding plan as deterministic, newline-terminated JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateRecognitionComponents",
+      "description": "Validates recognized screen trees against the released ZORA component metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateNode",
+      "description": "Validates one node, its declared props and its placement beneath the parent component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupportedComponentDiagnostic",
+      "description": "Reports a node absent from the released ZORA registry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "componentMetadataDiagnostics",
+      "description": "Reports direct-manifest eligibility.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "componentPropDiagnostics",
+      "description": "Reports props absent from the published component contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "componentPlacementDiagnostics",
+      "description": "Reports an invalid parent-child combination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "line": 98,
         "column": 1
       }
     },
@@ -862,6 +2095,30 @@
       "symbolName": "runCli",
       "description": null,
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "boardWebsiteRecognition",
+      "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+      "symbolName": "boardWebsiteRecognition",
+      "description": "Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "boardWebsiteUrlAsync",
+      "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+      "symbolName": "boardWebsiteUrlAsync",
+      "description": "Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "renderRecognitionBoardingPlan",
+      "sourcePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+      "symbolName": "renderRecognitionBoardingPlan",
+      "description": "Renders a boarding plan as deterministic, newline-terminated JSON.",
+      "isReadme": false
     }
   ],
   "graphs": {
@@ -898,13 +2155,48 @@
       },
       {
         "fromPath": "src/commands.ts",
-        "toPath": "src/webInspection.ts",
+        "toPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
         "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromPath": "src/commands.ts",
+        "toPath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromPath": "src/commandServices.ts",
+        "toPath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "sourcePath": "src/commandServices.ts"
+      },
+      {
+        "fromPath": "src/commandServices.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/commandServices.ts"
       },
       {
         "fromPath": "src/commandServices.ts",
         "toPath": "src/webInspection.ts",
         "sourcePath": "src/commandServices.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/index.ts"
       },
       {
         "fromPath": "src/planning.ts",
@@ -963,6 +2255,16 @@
       },
       {
         "fromPath": "test/cli.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/cli.test.ts"
+      },
+      {
+        "fromPath": "test/cli.test.ts",
+        "toPath": "test/fixtures/wordpress-recognition.json",
+        "sourcePath": "test/cli.test.ts"
+      },
+      {
+        "fromPath": "test/cli.test.ts",
         "toPath": "test/testSupport.ts",
         "sourcePath": "test/cli.test.ts"
       },
@@ -973,7 +2275,12 @@
       },
       {
         "fromPath": "test/commands.test.ts",
-        "toPath": "src/webInspection.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/commands.test.ts"
+      },
+      {
+        "fromPath": "test/commands.test.ts",
+        "toPath": "test/fixtures/wordpress-recognition.json",
         "sourcePath": "test/commands.test.ts"
       },
       {
@@ -1000,6 +2307,16 @@
         "fromPath": "test/planning.test.ts",
         "toPath": "src/capabilities/index.ts",
         "sourcePath": "test/planning.test.ts"
+      },
+      {
+        "fromPath": "test/recognitionBoarding.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromPath": "test/recognitionBoarding.test.ts",
+        "toPath": "test/fixtures/wordpress-recognition.json",
+        "sourcePath": "test/recognitionBoarding.test.ts"
       },
       {
         "fromPath": "test/testSupport.ts",
@@ -1035,6 +2352,116 @@
         "fromPath": "src/cli/index.ts",
         "toPath": "src/commandServices.ts",
         "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/constants/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/createRecognitionBindings.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/createRecognitionNavigator.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/createRecognitionProvenance.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "toPath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+        "toPath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toPath": "src/constants/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toPath": "src/features/recognition-boarding/normalizeRecognitionUrl.ts",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/createRecognitionBindings.ts",
+        "toPath": "src/features/recognition-boarding/normalizeRecognitionUrl.ts",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionBindings.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "toPath": "src/constants/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionMedia.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionMedia.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/createRecognitionNavigator.ts",
+        "toPath": "src/features/recognition-boarding/normalizeRecognitionUrl.ts",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionNavigator.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/createRecognitionProvenance.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionProvenance.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts"
+      },
+      {
+        "fromPath": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "toPath": "src/types/recognitionBoarding.ts",
+        "sourcePath": "src/features/recognition-boarding/validateRecognitionComponents.ts"
       }
     ],
     "calls": [
@@ -1106,8 +2533,8 @@
       },
       {
         "fromSymbol": "runWebBoardCommand",
-        "toSymbol": "parseWebCommandArgs",
-        "callExpression": "parseWebCommandArgs",
+        "toSymbol": "parseRecognitionArgs",
+        "callExpression": "parseRecognitionArgs",
         "sourcePath": "src/commands.ts"
       },
       {
@@ -1118,26 +2545,98 @@
       },
       {
         "fromSymbol": "runWebBoardCommand",
+        "toSymbol": "runRecognitionBoardCommand",
+        "callExpression": "runRecognitionBoardCommand",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runWebBoardCommand",
         "toSymbol": "createDefaultBoardCommandServices",
         "callExpression": "createDefaultBoardCommandServices",
         "sourcePath": "src/commands.ts"
       },
       {
         "fromSymbol": "runWebBoardCommand",
-        "toSymbol": "inspectWebsite",
-        "callExpression": "services.inspectWebsite",
+        "toSymbol": "parseWebCommandArgs",
+        "callExpression": "parseWebCommandArgs",
         "sourcePath": "src/commands.ts"
       },
       {
         "fromSymbol": "runWebBoardCommand",
+        "toSymbol": "runUrlBoardCommand",
+        "callExpression": "runUrlBoardCommand",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runRecognitionBoardCommand",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runRecognitionBoardCommand",
+        "toSymbol": "readRecognitionFile",
+        "callExpression": "services.readRecognitionFile",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runRecognitionBoardCommand",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runRecognitionBoardCommand",
+        "toSymbol": "boardWebsiteRecognition",
+        "callExpression": "boardWebsiteRecognition",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runRecognitionBoardCommand",
+        "toSymbol": "writeRecognitionFailure",
+        "callExpression": "writeRecognitionFailure",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runRecognitionBoardCommand",
         "toSymbol": "writeStdout",
         "callExpression": "context.writeStdout",
         "sourcePath": "src/commands.ts"
       },
       {
-        "fromSymbol": "runWebBoardCommand",
-        "toSymbol": "renderWebBoardingPlan",
-        "callExpression": "renderWebBoardingPlan",
+        "fromSymbol": "runRecognitionBoardCommand",
+        "toSymbol": "renderRecognitionBoardingPlan",
+        "callExpression": "renderRecognitionBoardingPlan",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runUrlBoardCommand",
+        "toSymbol": "boardWebsiteUrl",
+        "callExpression": "services.boardWebsiteUrl",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runUrlBoardCommand",
+        "toSymbol": "writeRecognitionFailure",
+        "callExpression": "writeRecognitionFailure",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runUrlBoardCommand",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "runUrlBoardCommand",
+        "toSymbol": "renderRecognitionBoardingPlan",
+        "callExpression": "renderRecognitionBoardingPlan",
+        "sourcePath": "src/commands.ts"
+      },
+      {
+        "fromSymbol": "writeRecognitionFailure",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
         "sourcePath": "src/commands.ts"
       },
       {
@@ -1150,6 +2649,18 @@
         "fromSymbol": "fetchImplementation",
         "toSymbol": "readFileSync",
         "callExpression": "readFileSync",
+        "sourcePath": "src/commandServices.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteUrl",
+        "toSymbol": "boardWebsiteUrlAsync",
+        "callExpression": "boardWebsiteUrlAsync",
+        "sourcePath": "src/commandServices.ts"
+      },
+      {
+        "fromSymbol": "readRecognitionFile",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
         "sourcePath": "src/commandServices.ts"
       },
       {
@@ -1519,6 +3030,18 @@
         "sourcePath": "test/capabilities.public-import.test.ts"
       },
       {
+        "fromSymbol": "createSuccessfulBoardServices",
+        "toSymbol": "boardWebsiteRecognition",
+        "callExpression": "boardWebsiteRecognition",
+        "sourcePath": "test/cli.test.ts"
+      },
+      {
+        "fromSymbol": "createSuccessfulBoardServices",
+        "toSymbol": "createStubBoardCommandServices",
+        "callExpression": "createStubBoardCommandServices",
+        "sourcePath": "test/cli.test.ts"
+      },
+      {
         "fromSymbol": "test/cli.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -1550,14 +3073,8 @@
       },
       {
         "fromSymbol": "test/cli.test.ts",
-        "toSymbol": "createStubBoardCommandServices",
-        "callExpression": "createStubBoardCommandServices",
-        "sourcePath": "test/cli.test.ts"
-      },
-      {
-        "fromSymbol": "test/cli.test.ts",
-        "toSymbol": "join",
-        "callExpression": "join",
+        "toSymbol": "createSuccessfulBoardServices",
+        "callExpression": "createSuccessfulBoardServices",
         "sourcePath": "test/cli.test.ts"
       },
       {
@@ -1598,14 +3115,32 @@
       },
       {
         "fromSymbol": "test/commands.test.ts",
+        "toSymbol": "boardWebsiteRecognition",
+        "callExpression": "boardWebsiteRecognition",
+        "sourcePath": "test/commands.test.ts"
+      },
+      {
+        "fromSymbol": "test/commands.test.ts",
+        "toSymbol": "createRecognitionWithoutErrors",
+        "callExpression": "createRecognitionWithoutErrors",
+        "sourcePath": "test/commands.test.ts"
+      },
+      {
+        "fromSymbol": "test/commands.test.ts",
+        "toSymbol": "createStubBoardCommandServices",
+        "callExpression": "createStubBoardCommandServices",
+        "sourcePath": "test/commands.test.ts"
+      },
+      {
+        "fromSymbol": "createRecognitionServices",
         "toSymbol": "createStubBoardCommandServices",
         "callExpression": "createStubBoardCommandServices",
         "sourcePath": "test/commands.test.ts"
       },
       {
         "fromSymbol": "test/commands.test.ts",
-        "toSymbol": "renderWebBoardingPlan",
-        "callExpression": "renderWebBoardingPlan",
+        "toSymbol": "createRecognitionServices",
+        "callExpression": "createRecognitionServices",
         "sourcePath": "test/commands.test.ts"
       },
       {
@@ -1697,6 +3232,114 @@
         "toSymbol": "createRootRunOptions",
         "callExpression": "createRootRunOptions",
         "sourcePath": "test/planning.test.ts"
+      },
+      {
+        "fromSymbol": "board",
+        "toSymbol": "boardWebsiteRecognition",
+        "callExpression": "boardWebsiteRecognition",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "homeRoot",
+        "toSymbol": "board",
+        "callExpression": "board",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "homeRoot",
+        "toSymbol": "readFixture",
+        "callExpression": "readFixture",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "diagnosticsFor",
+        "toSymbol": "board",
+        "callExpression": "board",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "diagnosticsFor",
+        "toSymbol": "readFixture",
+        "callExpression": "readFixture",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "readFixture",
+        "callExpression": "readFixture",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "board",
+        "callExpression": "board",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "parseAppManifest",
+        "callExpression": "parseAppManifest",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "child",
+        "callExpression": "child",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "homeRoot",
+        "callExpression": "homeRoot",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "diagnosticsFor",
+        "callExpression": "diagnosticsFor",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "renderRecognitionBoardingPlan",
+        "callExpression": "renderRecognitionBoardingPlan",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "boardWebsiteRecognition",
+        "callExpression": "boardWebsiteRecognition",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "firstNode",
+        "callExpression": "firstNode",
+        "sourcePath": "test/recognitionBoarding.test.ts"
+      },
+      {
+        "fromSymbol": "test/recognitionBoarding.test.ts",
+        "toSymbol": "corrupt",
+        "callExpression": "corrupt",
+        "sourcePath": "test/recognitionBoarding.test.ts"
       },
       {
         "fromSymbol": "createBufferedContext",
@@ -1799,9 +3442,447 @@
         "toSymbol": "runCli",
         "callExpression": "runCli",
         "sourcePath": "src/cli/index.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "parseWebsiteRecognitionDocument",
+        "callExpression": "parseWebsiteRecognitionDocument",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "createRecognitionMedia",
+        "callExpression": "createRecognitionMedia",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "createRecognitionScreens",
+        "callExpression": "createRecognitionScreens",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "createRecognitionManifest",
+        "callExpression": "createRecognitionManifest",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "parseAppManifest",
+        "callExpression": "parseAppManifest",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "createManifestFailure",
+        "callExpression": "createManifestFailure",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "validateRecognitionComponents",
+        "callExpression": "validateRecognitionComponents",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "collectRecognitionDiagnostics",
+        "callExpression": "collectRecognitionDiagnostics",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toSymbol": "createRecognitionProvenance",
+        "callExpression": "createRecognitionProvenance",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "createRecognitionManifest",
+        "toSymbol": "createSlug",
+        "callExpression": "createSlug",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "createRecognitionManifest",
+        "toSymbol": "createRecognitionBindings",
+        "callExpression": "createRecognitionBindings",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "createRecognitionManifest",
+        "toSymbol": "createRecognitionNavigator",
+        "callExpression": "createRecognitionNavigator",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteUrlAsync",
+        "toSymbol": "createWebsiteCrawler",
+        "callExpression": "createWebsiteCrawler",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteUrlAsync",
+        "toSymbol": "boardWebsiteRecognition",
+        "callExpression": "boardWebsiteRecognition",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteUrlAsync",
+        "toSymbol": "recognizeWebsiteDocument",
+        "callExpression": "recognizeWebsiteDocument",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteUrlAsync",
+        "toSymbol": "toDiagnosticMessage",
+        "callExpression": "toDiagnosticMessage",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "diagnoseLink",
+        "toSymbol": "normalizeRecognitionUrl",
+        "callExpression": "normalizeRecognitionUrl",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "diagnosePage",
+        "toSymbol": "flattenTree",
+        "callExpression": "flattenTree",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toSymbol": "diagnoseUnresolved",
+        "callExpression": "diagnoseUnresolved",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toSymbol": "diagnoseRepresentation",
+        "callExpression": "diagnoseRepresentation",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toSymbol": "diagnoseLink",
+        "callExpression": "diagnoseLink",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toSymbol": "normalizeRecognitionUrl",
+        "callExpression": "normalizeRecognitionUrl",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts",
+        "toSymbol": "diagnosePage",
+        "callExpression": "diagnosePage",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "collectRecognitionDiagnostics",
+        "toSymbol": "diagnoseDocument",
+        "callExpression": "diagnoseDocument",
+        "sourcePath": "src/features/recognition-boarding/collectRecognitionDiagnostics.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionBindings.ts",
+        "toSymbol": "normalizeRecognitionUrl",
+        "callExpression": "normalizeRecognitionUrl",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionBindings.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionBindings.ts",
+        "toSymbol": "collectLinks",
+        "callExpression": "collectLinks",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionBindings.ts"
+      },
+      {
+        "fromSymbol": "createRecognitionMedia",
+        "toSymbol": "collectObservedMediaKinds",
+        "callExpression": "collectObservedMediaKinds",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionMedia.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionMedia.ts",
+        "toSymbol": "mapMedia",
+        "callExpression": "mapMedia",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionMedia.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionNavigator.ts",
+        "toSymbol": "normalizeRecognitionUrl",
+        "callExpression": "normalizeRecognitionUrl",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionNavigator.ts"
+      },
+      {
+        "fromSymbol": "createRecognitionNavigator",
+        "toSymbol": "normalizeRecognitionUrl",
+        "callExpression": "normalizeRecognitionUrl",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionNavigator.ts"
+      },
+      {
+        "fromSymbol": "createScreenName",
+        "toSymbol": "decodeRecognitionSegment",
+        "callExpression": "decodeRecognitionSegment",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionScreens.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "toSymbol": "createScreenName",
+        "callExpression": "createScreenName",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionScreens.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "toSymbol": "mapRecognitionNode",
+        "callExpression": "mapRecognitionNode",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionScreens.ts"
+      },
+      {
+        "fromSymbol": "mapRecognitionNode",
+        "toSymbol": "mapRecognitionProps",
+        "callExpression": "mapRecognitionProps",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionScreens.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/createRecognitionScreens.ts",
+        "toSymbol": "mapRecognitionPropName",
+        "callExpression": "mapRecognitionPropName",
+        "sourcePath": "src/features/recognition-boarding/createRecognitionScreens.ts"
+      },
+      {
+        "fromSymbol": "parseWebsiteRecognitionDocument",
+        "toSymbol": "isRecognitionDocument",
+        "callExpression": "isRecognitionDocument",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "parseWebsiteRecognitionDocument",
+        "toSymbol": "isAbsoluteUrl",
+        "callExpression": "isAbsoluteUrl",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedProp",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedProp",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isResponsiveVariant",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isResponsiveVariant",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isNavigationItem",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedMedia",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedMedia",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedMedia",
+        "toSymbol": "isStringArray",
+        "callExpression": "isStringArray",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedNode",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedNode",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognizedNode",
+        "toSymbol": "isStringArray",
+        "callExpression": "isStringArray",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isUiTree",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isUiTree",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isPageRecognition",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isPageRecognition",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isPageRecognition",
+        "toSymbol": "isUiTree",
+        "callExpression": "isUiTree",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "hasDocumentIdentity",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "hasDocumentIdentity",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognitionDocument",
+        "toSymbol": "isObject",
+        "callExpression": "isObject",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "isRecognitionDocument",
+        "toSymbol": "hasDocumentIdentity",
+        "callExpression": "hasDocumentIdentity",
+        "sourcePath": "src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/recognition-boarding/validateRecognitionComponents.ts",
+        "toSymbol": "validateNode",
+        "callExpression": "validateNode",
+        "sourcePath": "src/features/recognition-boarding/validateRecognitionComponents.ts"
+      },
+      {
+        "fromSymbol": "validateNode",
+        "toSymbol": "unsupportedComponentDiagnostic",
+        "callExpression": "unsupportedComponentDiagnostic",
+        "sourcePath": "src/features/recognition-boarding/validateRecognitionComponents.ts"
+      },
+      {
+        "fromSymbol": "validateNode",
+        "toSymbol": "componentMetadataDiagnostics",
+        "callExpression": "componentMetadataDiagnostics",
+        "sourcePath": "src/features/recognition-boarding/validateRecognitionComponents.ts"
+      },
+      {
+        "fromSymbol": "validateNode",
+        "toSymbol": "componentPropDiagnostics",
+        "callExpression": "componentPropDiagnostics",
+        "sourcePath": "src/features/recognition-boarding/validateRecognitionComponents.ts"
+      },
+      {
+        "fromSymbol": "validateNode",
+        "toSymbol": "componentPlacementDiagnostics",
+        "callExpression": "componentPlacementDiagnostics",
+        "sourcePath": "src/features/recognition-boarding/validateRecognitionComponents.ts"
       }
     ],
-    "typeReferences": [],
+    "typeReferences": [
+      {
+        "fromSymbol": "boardWebsiteRecognition",
+        "toType": "RecognitionBoardingResult",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts"
+      },
+      {
+        "fromSymbol": "boardWebsiteUrlAsync",
+        "toType": "RecognitionBoardingResult",
+        "sourcePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "renderRecognitionBoardingPlan",
+        "toType": "RecognitionBoardingPlan",
+        "sourcePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingNodeProvenance",
+        "toType": "WebsiteResponsiveVariant",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingPlan",
+        "toType": "AppManifest",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingPlan",
+        "toType": "RecognitionBoardingDiagnostic",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingPlan",
+        "toType": "RecognitionBoardingProvenance",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingProvenance",
+        "toType": "RecognitionBoardingScreenProvenance",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingProvenance",
+        "toType": "WebsiteDesignToken",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingProvenance",
+        "toType": "WebsiteRecognizedMedia",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingProvenance",
+        "toType": "WebsiteSite",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingProvenance",
+        "toType": "WebsiteSource",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      },
+      {
+        "fromSymbol": "RecognitionBoardingScreenProvenance",
+        "toType": "RecognitionBoardingNodeProvenance",
+        "sourcePath": "src/types/recognitionBoarding.ts"
+      }
+    ],
     "componentComposition": []
   }
 }

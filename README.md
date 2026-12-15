@@ -3,7 +3,7 @@
 
 # @ankhorage/board
 
-![license: MIT](./paradox/badges/license.svg) ![npm: v0.4.3](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: canonical](./paradox/badges/docs.svg)
+![license: MIT](./paradox/badges/license.svg) ![npm: v0.5.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: canonical](./paradox/badges/docs.svg)
 
 Provides explicit Ankh provider bootstraps for boarding websites and source artifacts into Ankhorage.
 
@@ -35,7 +35,13 @@ Current standalone commands are `board web <url>`, `board web <url> --plan`,
 planning is available through `ankh plan board web <url>` and produces a
 generic `AnkhCommandPlan` without calling Board execution handlers.
 
-Project creation, crawling, and root CLI sugar remain deferred.
+`board web --recognition <file>` boards a pre-recognized
+`WebsiteRecognitionDocument` JSON file offline into a reviewable
+`AppManifest` draft with provenance and explicit diagnostics for anything
+that cannot be represented. The same capability is available as
+`boardWebsiteRecognition` from the package entrypoint. Running a Scraper or
+recognition pipeline, project creation, crawling, and root CLI sugar remain
+deferred.
 
 ```ts
 await runCli(['--help']);
@@ -44,11 +50,6 @@ await runCli(['--help']);
 ## Documentation
 
 Open `paradox/index.html` locally in your browser to browse the complete documentation.
-
-## Contributors
-
-<!-- readme: contributors -start -->
-<!-- readme: contributors -end -->
 
 ## Donation
 

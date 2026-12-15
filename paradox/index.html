@@ -135,12 +135,72 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/commands.ts">
       src/commands.ts
-      <small>9 functions</small>
+      <small>13 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/commandServices.ts">
       src/commandServices.ts
       <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/boardWebsiteRecognition.ts">
+      src/features/recognition-boarding/boardWebsiteRecognition.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/boardWebsiteUrlAsync.ts">
+      src/features/recognition-boarding/boardWebsiteUrlAsync.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/collectRecognitionDiagnostics.ts">
+      src/features/recognition-boarding/collectRecognitionDiagnostics.ts
+      <small>7 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/createRecognitionBindings.ts">
+      src/features/recognition-boarding/createRecognitionBindings.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/createRecognitionMedia.ts">
+      src/features/recognition-boarding/createRecognitionMedia.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/createRecognitionNavigator.ts">
+      src/features/recognition-boarding/createRecognitionNavigator.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/createRecognitionProvenance.ts">
+      src/features/recognition-boarding/createRecognitionProvenance.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/createRecognitionScreens.ts">
+      src/features/recognition-boarding/createRecognitionScreens.ts
+      <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/normalizeRecognitionUrl.ts">
+      src/features/recognition-boarding/normalizeRecognitionUrl.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts">
+      src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts
+      <small>14 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/renderRecognitionBoardingPlan.ts">
+      src/features/recognition-boarding/renderRecognitionBoardingPlan.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/recognition-boarding/validateRecognitionComponents.ts">
+      src/features/recognition-boarding/validateRecognitionComponents.ts
+      <small>6 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/planning.ts">
@@ -162,9 +222,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>0</strong><span class="muted">public exports</span></div>
+        <div><strong>9</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>19</strong><span class="muted">modules</span></div>
+        <div><strong>35</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -173,13 +233,13 @@
       </ul>
     </section>
 
-    <section class="panel" data-search="usage ankh board --help Website-source boarding Website-source boarding&#10;&#10;`@ankhorage/board` inspects a single public website URL and emits a&#10;deterministic `WebBoardingPlan` JSON document through its standalone CLI.&#10;&#10;Current standalone commands are `board web &lt;url&gt;`, `board web &lt;url&gt; --plan`,&#10;`board openapi &lt;source&gt;`, and `board manifest generate &lt;source&gt;`. Root&#10;planning is available through `ankh plan board web &lt;url&gt;` and produces a&#10;generic `AnkhCommandPlan` without calling Board execution handlers.&#10;&#10;Project creation, crawling, and root CLI sugar remain deferred. examples/website-source-boarding/index.ts">
+    <section class="panel" data-search="usage ankh board --help Website-source boarding Website-source boarding&#10;&#10;`@ankhorage/board` inspects a single public website URL and emits a&#10;deterministic `WebBoardingPlan` JSON document through its standalone CLI.&#10;&#10;Current standalone commands are `board web &lt;url&gt;`, `board web &lt;url&gt; --plan`,&#10;`board openapi &lt;source&gt;`, and `board manifest generate &lt;source&gt;`. Root&#10;planning is available through `ankh plan board web &lt;url&gt;` and produces a&#10;generic `AnkhCommandPlan` without calling Board execution handlers.&#10;&#10;`board web --recognition &lt;file&gt;` boards a pre-recognized&#10;`WebsiteRecognitionDocument` JSON file offline into a reviewable&#10;`AppManifest` draft with provenance and explicit diagnostics for anything&#10;that cannot be represented. The same capability is available as&#10;`boardWebsiteRecognition` from the package entrypoint. Running a Scraper or&#10;recognition pipeline, project creation, crawling, and root CLI sugar remain&#10;deferred. examples/website-source-boarding/index.ts">
     <h2>Usage</h2>
     <article class="item">
       <h3>CLI</h3>
       <pre>ankh board --help</pre>
     </article>
-    <article class="item" data-search="Website-source boarding Website-source boarding&#10;&#10;`@ankhorage/board` inspects a single public website URL and emits a&#10;deterministic `WebBoardingPlan` JSON document through its standalone CLI.&#10;&#10;Current standalone commands are `board web &lt;url&gt;`, `board web &lt;url&gt; --plan`,&#10;`board openapi &lt;source&gt;`, and `board manifest generate &lt;source&gt;`. Root&#10;planning is available through `ankh plan board web &lt;url&gt;` and produces a&#10;generic `AnkhCommandPlan` without calling Board execution handlers.&#10;&#10;Project creation, crawling, and root CLI sugar remain deferred. examples/website-source-boarding/index.ts">
+    <article class="item" data-search="Website-source boarding Website-source boarding&#10;&#10;`@ankhorage/board` inspects a single public website URL and emits a&#10;deterministic `WebBoardingPlan` JSON document through its standalone CLI.&#10;&#10;Current standalone commands are `board web &lt;url&gt;`, `board web &lt;url&gt; --plan`,&#10;`board openapi &lt;source&gt;`, and `board manifest generate &lt;source&gt;`. Root&#10;planning is available through `ankh plan board web &lt;url&gt;` and produces a&#10;generic `AnkhCommandPlan` without calling Board execution handlers.&#10;&#10;`board web --recognition &lt;file&gt;` boards a pre-recognized&#10;`WebsiteRecognitionDocument` JSON file offline into a reviewable&#10;`AppManifest` draft with provenance and explicit diagnostics for anything&#10;that cannot be represented. The same capability is available as&#10;`boardWebsiteRecognition` from the package entrypoint. Running a Scraper or&#10;recognition pipeline, project creation, crawling, and root CLI sugar remain&#10;deferred. examples/website-source-boarding/index.ts">
     <h3>Website-source boarding</h3>
     <p class="muted"><code>examples/website-source-boarding/index.ts</code></p>
     <p>Website-source boarding
@@ -192,7 +252,13 @@ Current standalone commands are `board web &lt;url&gt;`, `board web &lt;url&gt; 
 planning is available through `ankh plan board web &lt;url&gt;` and produces a
 generic `AnkhCommandPlan` without calling Board execution handlers.
 
-Project creation, crawling, and root CLI sugar remain deferred.</p>
+`board web --recognition &lt;file&gt;` boards a pre-recognized
+`WebsiteRecognitionDocument` JSON file offline into a reviewable
+`AppManifest` draft with provenance and explicit diagnostics for anything
+that cannot be represented. The same capability is available as
+`boardWebsiteRecognition` from the package entrypoint. Running a Scraper or
+recognition pipeline, project creation, crawling, and root CLI sugar remain
+deferred.</p>
     
     <pre>await runCli([&#39;--help&#39;]);</pre>
   </article>
@@ -225,26 +291,96 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>package.json</code>, <code>src/commands.ts</code>, <code>src/commandServices.ts</code></p>
     <p><strong>Exports:</strong> <code>BoardCliContext</code>, <code>BoardCliRunResult</code>, <code>createDefaultBoardCliContext</code>, <code>renderHelp</code>, <code>runCli</code></p>
-  </article><article class="item" data-search="src/commands.ts src/cli/index.ts src/commandServices.ts src/webInspection.ts BOARD_COMMANDS createProviderHandlers createProviderManifestCommands resolveBoardCommand runBoardCommand">
+  </article><article class="item" data-search="src/commands.ts src/cli/index.ts src/commandServices.ts src/features/recognition-boarding/boardWebsiteRecognition.ts src/features/recognition-boarding/renderRecognitionBoardingPlan.ts BOARD_COMMANDS createProviderHandlers createProviderManifestCommands resolveBoardCommand runBoardCommand">
     <h3>src/commands.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/index.ts</code>, <code>src/commandServices.ts</code>, <code>src/webInspection.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/index.ts</code>, <code>src/commandServices.ts</code>, <code>src/features/recognition-boarding/boardWebsiteRecognition.ts</code>, <code>src/features/recognition-boarding/renderRecognitionBoardingPlan.ts</code></p>
     <p><strong>Exports:</strong> <code>BOARD_COMMANDS</code>, <code>createProviderHandlers</code>, <code>createProviderManifestCommands</code>, <code>resolveBoardCommand</code>, <code>runBoardCommand</code></p>
-  </article><article class="item" data-search="src/commandServices.ts src/webInspection.ts BoardCommandServices createDefaultBoardCommandServices">
+  </article><article class="item" data-search="src/commandServices.ts src/features/recognition-boarding/boardWebsiteUrlAsync.ts src/types/recognitionBoarding.ts src/webInspection.ts BoardCommandServices createDefaultBoardCommandServices">
     <h3>src/commandServices.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/webInspection.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/recognition-boarding/boardWebsiteUrlAsync.ts</code>, <code>src/types/recognitionBoarding.ts</code>, <code>src/webInspection.ts</code></p>
     <p><strong>Exports:</strong> <code>BoardCommandServices</code>, <code>createDefaultBoardCommandServices</code></p>
-  </article><article class="item" data-search="src/index.ts">
+  </article><article class="item" data-search="src/constants/recognitionBoarding.ts RECOGNITION_MANIFEST_SCAFFOLD RECOGNITION_MEDIA_ASSET_KINDS RECOGNITION_UNBOUND_INTERACTION_TYPES">
+    <h3>src/constants/recognitionBoarding.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>RECOGNITION_MANIFEST_SCAFFOLD</code>, <code>RECOGNITION_MEDIA_ASSET_KINDS</code>, <code>RECOGNITION_UNBOUND_INTERACTION_TYPES</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/boardWebsiteRecognition.ts src/constants/recognitionBoarding.ts src/features/recognition-boarding/collectRecognitionDiagnostics.ts src/features/recognition-boarding/createRecognitionBindings.ts src/features/recognition-boarding/createRecognitionMedia.ts src/features/recognition-boarding/createRecognitionNavigator.ts src/features/recognition-boarding/createRecognitionProvenance.ts src/features/recognition-boarding/createRecognitionScreens.ts src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts src/features/recognition-boarding/validateRecognitionComponents.ts src/types/recognitionBoarding.ts boardWebsiteRecognition">
+    <h3>src/features/recognition-boarding/boardWebsiteRecognition.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/recognitionBoarding.ts</code>, <code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts</code>, <code>src/features/recognition-boarding/createRecognitionBindings.ts</code>, <code>src/features/recognition-boarding/createRecognitionMedia.ts</code>, <code>src/features/recognition-boarding/createRecognitionNavigator.ts</code>, <code>src/features/recognition-boarding/createRecognitionProvenance.ts</code>, <code>src/features/recognition-boarding/createRecognitionScreens.ts</code>, <code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts</code>, <code>src/features/recognition-boarding/validateRecognitionComponents.ts</code>, <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>boardWebsiteRecognition</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/boardWebsiteUrlAsync.ts src/features/recognition-boarding/boardWebsiteRecognition.ts src/types/recognitionBoarding.ts boardWebsiteUrlAsync">
+    <h3>src/features/recognition-boarding/boardWebsiteUrlAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/recognition-boarding/boardWebsiteRecognition.ts</code>, <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>boardWebsiteUrlAsync</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/collectRecognitionDiagnostics.ts src/constants/recognitionBoarding.ts src/features/recognition-boarding/normalizeRecognitionUrl.ts src/types/recognitionBoarding.ts collectRecognitionDiagnostics">
+    <h3>src/features/recognition-boarding/collectRecognitionDiagnostics.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/recognitionBoarding.ts</code>, <code>src/features/recognition-boarding/normalizeRecognitionUrl.ts</code>, <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>collectRecognitionDiagnostics</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/createRecognitionBindings.ts src/features/recognition-boarding/normalizeRecognitionUrl.ts createRecognitionBindings">
+    <h3>src/features/recognition-boarding/createRecognitionBindings.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/recognition-boarding/normalizeRecognitionUrl.ts</code></p>
+    <p><strong>Exports:</strong> <code>createRecognitionBindings</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/createRecognitionMedia.ts src/constants/recognitionBoarding.ts src/types/recognitionBoarding.ts createRecognitionMedia">
+    <h3>src/features/recognition-boarding/createRecognitionMedia.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/recognitionBoarding.ts</code>, <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>createRecognitionMedia</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/createRecognitionNavigator.ts src/features/recognition-boarding/normalizeRecognitionUrl.ts createRecognitionNavigator">
+    <h3>src/features/recognition-boarding/createRecognitionNavigator.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/recognition-boarding/normalizeRecognitionUrl.ts</code></p>
+    <p><strong>Exports:</strong> <code>createRecognitionNavigator</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/createRecognitionProvenance.ts src/types/recognitionBoarding.ts createRecognitionProvenance">
+    <h3>src/features/recognition-boarding/createRecognitionProvenance.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>createRecognitionProvenance</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/createRecognitionScreens.ts createRecognitionScreens">
+    <h3>src/features/recognition-boarding/createRecognitionScreens.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createRecognitionScreens</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/normalizeRecognitionUrl.ts normalizeRecognitionUrl">
+    <h3>src/features/recognition-boarding/normalizeRecognitionUrl.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>normalizeRecognitionUrl</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts parseWebsiteRecognitionDocument">
+    <h3>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>parseWebsiteRecognitionDocument</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/renderRecognitionBoardingPlan.ts src/types/recognitionBoarding.ts renderRecognitionBoardingPlan">
+    <h3>src/features/recognition-boarding/renderRecognitionBoardingPlan.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>renderRecognitionBoardingPlan</code></p>
+  </article><article class="item" data-search="src/features/recognition-boarding/validateRecognitionComponents.ts src/types/recognitionBoarding.ts validateRecognitionComponents">
+    <h3>src/features/recognition-boarding/validateRecognitionComponents.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/recognitionBoarding.ts</code></p>
+    <p><strong>Exports:</strong> <code>validateRecognitionComponents</code></p>
+  </article><article class="item" data-search="src/index.ts boardWebsiteRecognition boardWebsiteUrlAsync RecognitionBoardingDiagnostic RecognitionBoardingNodeProvenance RecognitionBoardingPlan RecognitionBoardingProvenance RecognitionBoardingResult RecognitionBoardingScreenProvenance renderRecognitionBoardingPlan">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>boardWebsiteRecognition</code>, <code>boardWebsiteUrlAsync</code>, <code>RecognitionBoardingDiagnostic</code>, <code>RecognitionBoardingNodeProvenance</code>, <code>RecognitionBoardingPlan</code>, <code>RecognitionBoardingProvenance</code>, <code>RecognitionBoardingResult</code>, <code>RecognitionBoardingScreenProvenance</code>, <code>renderRecognitionBoardingPlan</code></p>
   </article><article class="item" data-search="src/planning.ts src/commandServices.ts src/webBoardingPlan.ts createProviderPlanningHandlers">
     <h3>src/planning.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/commandServices.ts</code>, <code>src/webBoardingPlan.ts</code></p>
     <p><strong>Exports:</strong> <code>createProviderPlanningHandlers</code></p>
+  </article><article class="item" data-search="src/types/recognitionBoarding.ts RecognitionBoardingDiagnostic RecognitionBoardingNodeProvenance RecognitionBoardingPlan RecognitionBoardingProvenance RecognitionBoardingResult RecognitionBoardingScreenProvenance">
+    <h3>src/types/recognitionBoarding.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>RecognitionBoardingDiagnostic</code>, <code>RecognitionBoardingNodeProvenance</code>, <code>RecognitionBoardingPlan</code>, <code>RecognitionBoardingProvenance</code>, <code>RecognitionBoardingResult</code>, <code>RecognitionBoardingScreenProvenance</code></p>
   </article><article class="item" data-search="src/webBoardingPlan.ts WebBoardingDiagnostic WebBoardingObservedLink WebBoardingPlan WebBoardingRoute">
     <h3>src/webBoardingPlan.ts</h3>
     <p class="muted">Referenced module</p>
@@ -265,15 +401,20 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/capabilities/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="test/cli.test.ts package.json src/cli/index.ts test/testSupport.ts">
+  </article><article class="item" data-search="test/cli.test.ts package.json src/cli/index.ts src/index.ts test/fixtures/wordpress-recognition.json test/testSupport.ts">
     <h3>test/cli.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>package.json</code>, <code>src/cli/index.ts</code>, <code>test/testSupport.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>package.json</code>, <code>src/cli/index.ts</code>, <code>src/index.ts</code>, <code>test/fixtures/wordpress-recognition.json</code>, <code>test/testSupport.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="test/commands.test.ts src/commands.ts src/webInspection.ts test/testSupport.ts">
+  </article><article class="item" data-search="test/commands.test.ts src/commands.ts src/index.ts test/fixtures/wordpress-recognition.json test/testSupport.ts">
     <h3>test/commands.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/commands.ts</code>, <code>src/webInspection.ts</code>, <code>test/testSupport.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/commands.ts</code>, <code>src/index.ts</code>, <code>test/fixtures/wordpress-recognition.json</code>, <code>test/testSupport.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/fixtures/wordpress-recognition.json">
+    <h3>test/fixtures/wordpress-recognition.json</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/package.test.ts package.json src/capabilities/index.ts">
     <h3>test/package.test.ts</h3>
@@ -284,6 +425,11 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
     <h3>test/planning.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/ankh.provider.ts</code>, <code>src/capabilities/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/recognitionBoarding.test.ts src/index.ts test/fixtures/wordpress-recognition.json">
+    <h3>test/recognitionBoarding.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>test/fixtures/wordpress-recognition.json</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/testSupport.ts src/cli/index.ts src/commandServices.ts BufferedContext createBufferedContext createStubBoardCommandServices">
     <h3>test/testSupport.ts</h3>
@@ -300,6 +446,362 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
     <section class="panel">
       <h2>Public API</h2>
       
+            <section>
+              <h3>src/features/recognition-boarding/boardWebsiteRecognition.ts</h3>
+              <article class="item" id="symbol-boardwebsiterecognition" data-search="boardWebsiteRecognition  function src/features/recognition-boarding/boardWebsiteRecognition.ts Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics. RecognitionBoardingResult (input: unknown) =&gt; RecognitionBoardingResult">
+    <h4>boardWebsiteRecognition</h4>
+    
+    <p class="muted">function • <code>src/features/recognition-boarding/boardWebsiteRecognition.ts:27:1</code></p>
+    <p>Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RecognitionBoardingResult</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(input: unknown) =&gt; RecognitionBoardingResult</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>input</code></td>
+                        <td><code>unknown</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>RecognitionBoardingResult</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/recognition-boarding/boardWebsiteUrlAsync.ts</h3>
+              <article class="item" id="symbol-boardwebsiteurlasync" data-search="boardWebsiteUrlAsync  function src/features/recognition-boarding/boardWebsiteUrlAsync.ts Crawls a public URL, recognizes it through Rules Design and boards only the resulting document. RecognitionBoardingResult (url: string) =&gt; Promise&lt;RecognitionBoardingResult&gt;">
+    <h4>boardWebsiteUrlAsync</h4>
+    
+    <p class="muted">function • <code>src/features/recognition-boarding/boardWebsiteUrlAsync.ts:9:1</code></p>
+    <p>Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RecognitionBoardingResult</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(url: string) =&gt; Promise&lt;RecognitionBoardingResult&gt;</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>url</code></td>
+                        <td><code>string</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>Promise&lt;RecognitionBoardingResult&gt;</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/recognition-boarding/renderRecognitionBoardingPlan.ts</h3>
+              <article class="item" id="symbol-renderrecognitionboardingplan" data-search="renderRecognitionBoardingPlan  function src/features/recognition-boarding/renderRecognitionBoardingPlan.ts Renders a boarding plan as deterministic, newline-terminated JSON. RecognitionBoardingPlan (plan: RecognitionBoardingPlan) =&gt; string">
+    <h4>renderRecognitionBoardingPlan</h4>
+    
+    <p class="muted">function • <code>src/features/recognition-boarding/renderRecognitionBoardingPlan.ts:4:1</code></p>
+    <p>Renders a boarding plan as deterministic, newline-terminated JSON.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RecognitionBoardingPlan</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(plan: RecognitionBoardingPlan) =&gt; string</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>plan</code></td>
+                        <td><code>RecognitionBoardingPlan</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>string</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/types/recognitionBoarding.ts</h3>
+              <article class="item" id="symbol-recognitionboardingdiagnostic" data-search="RecognitionBoardingDiagnostic  type src/types/recognitionBoarding.ts One actionable finding about content that could not be mapped faithfully.">
+    <h4>RecognitionBoardingDiagnostic</h4>
+    
+    <p class="muted">type • <code>src/types/recognitionBoarding.ts:11:1</code></p>
+    <p>One actionable finding about content that could not be mapped faithfully.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>code</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>message</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>nodeId</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>pageId</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>severity</code></td>
+            <td>property</td>
+            <td><code>&quot;error&quot; | &quot;info&quot; | &quot;warning&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sourceRefs</code></td>
+            <td>property</td>
+            <td><code>readonly string[] | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-recognitionboardingnodeprovenance" data-search="RecognitionBoardingNodeProvenance  type src/types/recognitionBoarding.ts Round-trip identity of one mapped UiNode back to its recognition and source evidence.">
+    <h4>RecognitionBoardingNodeProvenance</h4>
+    
+    <p class="muted">type • <code>src/types/recognitionBoarding.ts:21:1</code></p>
+    <p>Round-trip identity of one mapped UiNode back to its recognition and source evidence.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>componentType</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>confidence</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>nodeId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>responsive</code></td>
+            <td>property</td>
+            <td><code>readonly WebsiteResponsiveVariant[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sourceRefs</code></td>
+            <td>property</td>
+            <td><code>readonly string[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>status</code></td>
+            <td>property</td>
+            <td><code>&quot;recognized&quot; | &quot;unresolved&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-recognitionboardingplan" data-search="RecognitionBoardingPlan  type src/types/recognitionBoarding.ts Reviewable app draft produced from a pre-recognized website document. RecognitionBoardingDiagnostic RecognitionBoardingProvenance">
+    <h4>RecognitionBoardingPlan</h4>
+    
+    <p class="muted">type • <code>src/types/recognitionBoarding.ts:52:1</code></p>
+    <p>Reviewable app draft produced from a pre-recognized website document.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RecognitionBoardingDiagnostic</li><li class="chip">RecognitionBoardingProvenance</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>diagnostics</code></td>
+            <td>property</td>
+            <td><code>readonly RecognitionBoardingDiagnostic[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>kind</code></td>
+            <td>property</td>
+            <td><code>&quot;recognition-boarding-plan&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>manifest</code></td>
+            <td>property</td>
+            <td><code>AppManifest</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>provenance</code></td>
+            <td>property</td>
+            <td><code>RecognitionBoardingProvenance</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>version</code></td>
+            <td>property</td>
+            <td><code>1</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-recognitionboardingprovenance" data-search="RecognitionBoardingProvenance  type src/types/recognitionBoarding.ts Recognition evidence retained for debugging because AppManifest has no slot for it. RecognitionBoardingScreenProvenance">
+    <h4>RecognitionBoardingProvenance</h4>
+    
+    <p class="muted">type • <code>src/types/recognitionBoarding.ts:40:1</code></p>
+    <p>Recognition evidence retained for debugging because AppManifest has no slot for it.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RecognitionBoardingScreenProvenance</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>designTokens</code></td>
+            <td>property</td>
+            <td><code>readonly WebsiteDesignToken[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>documentId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>media</code></td>
+            <td>property</td>
+            <td><code>readonly WebsiteRecognizedMedia[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>observedDocumentId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>recognizedAt</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>screens</code></td>
+            <td>property</td>
+            <td><code>readonly RecognitionBoardingScreenProvenance[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>site</code></td>
+            <td>property</td>
+            <td><code>WebsiteSite</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>source</code></td>
+            <td>property</td>
+            <td><code>WebsiteSource</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-recognitionboardingresult" data-search="RecognitionBoardingResult  unknown src/types/recognitionBoarding.ts Outcome of boarding unvalidated recognition input.">
+    <h4>RecognitionBoardingResult</h4>
+    
+    <p class="muted">unknown • <code>src/types/recognitionBoarding.ts:61:1</code></p>
+    <p>Outcome of boarding unvalidated recognition input.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-recognitionboardingscreenprovenance" data-search="RecognitionBoardingScreenProvenance  type src/types/recognitionBoarding.ts Round-trip identity of one mapped screen. RecognitionBoardingNodeProvenance">
+    <h4>RecognitionBoardingScreenProvenance</h4>
+    
+    <p class="muted">type • <code>src/types/recognitionBoarding.ts:31:1</code></p>
+    <p>Round-trip identity of one mapped screen.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RecognitionBoardingNodeProvenance</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>nodes</code></td>
+            <td>property</td>
+            <td><code>readonly RecognitionBoardingNodeProvenance[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>pageId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>path</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>screenId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>url</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
     </section>
     <section class="panel">
       <h2>Component registry</h2>
@@ -335,15 +837,68 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   package__ankhorage_board -.-&gt; module_src_commands_ts
   module_src_commands_ts --&gt; module_src_cli_index_ts
   module_src_commands_ts --&gt; module_src_commandServices_ts
-  module_src_commands_ts --&gt; module_src_webInspection_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
   module_src_commandServices_ts[&quot;src/commandServices.ts&quot;]
   package__ankhorage_board -.-&gt; module_src_commandServices_ts
+  module_src_commandServices_ts --&gt; module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_commandServices_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_commandServices_ts --&gt; module_src_webInspection_ts
+  module_src_constants_recognitionBoarding_ts[&quot;src/constants/recognitionBoarding.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts[&quot;src/features/recognition-boarding/boardWebsiteRecognition.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts[&quot;src/features/recognition-boarding/boardWebsiteUrlAsync.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts[&quot;src/features/recognition-boarding/collectRecognitionDiagnostics.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts[&quot;src/features/recognition-boarding/createRecognitionBindings.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts[&quot;src/features/recognition-boarding/createRecognitionMedia.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts[&quot;src/features/recognition-boarding/createRecognitionNavigator.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts[&quot;src/features/recognition-boarding/createRecognitionProvenance.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionScreens_ts[&quot;src/features/recognition-boarding/createRecognitionScreens.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts[&quot;src/features/recognition-boarding/normalizeRecognitionUrl.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts[&quot;src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts[&quot;src/features/recognition-boarding/renderRecognitionBoardingPlan.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts[&quot;src/features/recognition-boarding/validateRecognitionComponents.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_planning_ts[&quot;src/planning.ts&quot;]
   package__ankhorage_board -.-&gt; module_src_planning_ts
   module_src_planning_ts --&gt; module_src_commandServices_ts
   module_src_planning_ts --&gt; module_src_webBoardingPlan_ts
+  module_src_types_recognitionBoarding_ts[&quot;src/types/recognitionBoarding.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_types_recognitionBoarding_ts
   module_src_webBoardingPlan_ts[&quot;src/webBoardingPlan.ts&quot;]
   package__ankhorage_board -.-&gt; module_src_webBoardingPlan_ts
   module_src_webInspection_ts[&quot;src/webInspection.ts&quot;]
@@ -363,12 +918,17 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   package__ankhorage_board -.-&gt; module_test_cli_test_ts
   module_test_cli_test_ts --&gt; module_package_json
   module_test_cli_test_ts --&gt; module_src_cli_index_ts
+  module_test_cli_test_ts --&gt; module_src_index_ts
+  module_test_cli_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_cli_test_ts --&gt; module_test_testSupport_ts
   module_test_commands_test_ts[&quot;test/commands.test.ts&quot;]
   package__ankhorage_board -.-&gt; module_test_commands_test_ts
   module_test_commands_test_ts --&gt; module_src_commands_ts
-  module_test_commands_test_ts --&gt; module_src_webInspection_ts
+  module_test_commands_test_ts --&gt; module_src_index_ts
+  module_test_commands_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_commands_test_ts --&gt; module_test_testSupport_ts
+  module_test_fixtures_wordpress_recognition_json[&quot;test/fixtures/wordpress-recognition.json&quot;]
+  package__ankhorage_board -.-&gt; module_test_fixtures_wordpress_recognition_json
   module_test_package_test_ts[&quot;test/package.test.ts&quot;]
   package__ankhorage_board -.-&gt; module_test_package_test_ts
   module_test_package_test_ts --&gt; module_package_json
@@ -377,6 +937,10 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   package__ankhorage_board -.-&gt; module_test_planning_test_ts
   module_test_planning_test_ts --&gt; module_src_ankh_provider_ts
   module_test_planning_test_ts --&gt; module_src_capabilities_index_ts
+  module_test_recognitionBoarding_test_ts[&quot;test/recognitionBoarding.test.ts&quot;]
+  package__ankhorage_board -.-&gt; module_test_recognitionBoarding_test_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_src_index_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_testSupport_ts[&quot;test/testSupport.ts&quot;]
   package__ankhorage_board -.-&gt; module_test_testSupport_ts
   module_test_testSupport_ts --&gt; module_src_cli_index_ts
@@ -413,15 +977,68 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   package__ankhorage_board -.-&gt; module_src_commands_ts
   module_src_commands_ts --&gt; module_src_cli_index_ts
   module_src_commands_ts --&gt; module_src_commandServices_ts
-  module_src_commands_ts --&gt; module_src_webInspection_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
   module_src_commandServices_ts[&quot;src/commandServices.ts&quot;]
   package__ankhorage_board -.-&gt; module_src_commandServices_ts
+  module_src_commandServices_ts --&gt; module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_commandServices_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_commandServices_ts --&gt; module_src_webInspection_ts
+  module_src_constants_recognitionBoarding_ts[&quot;src/constants/recognitionBoarding.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts[&quot;src/features/recognition-boarding/boardWebsiteRecognition.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts[&quot;src/features/recognition-boarding/boardWebsiteUrlAsync.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts[&quot;src/features/recognition-boarding/collectRecognitionDiagnostics.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts[&quot;src/features/recognition-boarding/createRecognitionBindings.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts[&quot;src/features/recognition-boarding/createRecognitionMedia.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts[&quot;src/features/recognition-boarding/createRecognitionNavigator.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts[&quot;src/features/recognition-boarding/createRecognitionProvenance.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionScreens_ts[&quot;src/features/recognition-boarding/createRecognitionScreens.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts[&quot;src/features/recognition-boarding/normalizeRecognitionUrl.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts[&quot;src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts[&quot;src/features/recognition-boarding/renderRecognitionBoardingPlan.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts[&quot;src/features/recognition-boarding/validateRecognitionComponents.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_planning_ts[&quot;src/planning.ts&quot;]
   package__ankhorage_board -.-&gt; module_src_planning_ts
   module_src_planning_ts --&gt; module_src_commandServices_ts
   module_src_planning_ts --&gt; module_src_webBoardingPlan_ts
+  module_src_types_recognitionBoarding_ts[&quot;src/types/recognitionBoarding.ts&quot;]
+  package__ankhorage_board -.-&gt; module_src_types_recognitionBoarding_ts
   module_src_webBoardingPlan_ts[&quot;src/webBoardingPlan.ts&quot;]
   package__ankhorage_board -.-&gt; module_src_webBoardingPlan_ts
   module_src_webInspection_ts[&quot;src/webInspection.ts&quot;]
@@ -441,12 +1058,17 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   package__ankhorage_board -.-&gt; module_test_cli_test_ts
   module_test_cli_test_ts --&gt; module_package_json
   module_test_cli_test_ts --&gt; module_src_cli_index_ts
+  module_test_cli_test_ts --&gt; module_src_index_ts
+  module_test_cli_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_cli_test_ts --&gt; module_test_testSupport_ts
   module_test_commands_test_ts[&quot;test/commands.test.ts&quot;]
   package__ankhorage_board -.-&gt; module_test_commands_test_ts
   module_test_commands_test_ts --&gt; module_src_commands_ts
-  module_test_commands_test_ts --&gt; module_src_webInspection_ts
+  module_test_commands_test_ts --&gt; module_src_index_ts
+  module_test_commands_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_commands_test_ts --&gt; module_test_testSupport_ts
+  module_test_fixtures_wordpress_recognition_json[&quot;test/fixtures/wordpress-recognition.json&quot;]
+  package__ankhorage_board -.-&gt; module_test_fixtures_wordpress_recognition_json
   module_test_package_test_ts[&quot;test/package.test.ts&quot;]
   package__ankhorage_board -.-&gt; module_test_package_test_ts
   module_test_package_test_ts --&gt; module_package_json
@@ -455,6 +1077,10 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   package__ankhorage_board -.-&gt; module_test_planning_test_ts
   module_test_planning_test_ts --&gt; module_src_ankh_provider_ts
   module_test_planning_test_ts --&gt; module_src_capabilities_index_ts
+  module_test_recognitionBoarding_test_ts[&quot;test/recognitionBoarding.test.ts&quot;]
+  package__ankhorage_board -.-&gt; module_test_recognitionBoarding_test_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_src_index_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_testSupport_ts[&quot;test/testSupport.ts&quot;]
   package__ankhorage_board -.-&gt; module_test_testSupport_ts
   module_test_testSupport_ts --&gt; module_src_cli_index_ts
@@ -476,16 +1102,32 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commands_ts[&quot;src/commands.ts&quot;]
   module_src_commandServices_ts[&quot;src/commandServices.ts&quot;]
+  module_src_constants_recognitionBoarding_ts[&quot;src/constants/recognitionBoarding.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts[&quot;src/features/recognition-boarding/boardWebsiteRecognition.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts[&quot;src/features/recognition-boarding/boardWebsiteUrlAsync.ts&quot;]
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts[&quot;src/features/recognition-boarding/collectRecognitionDiagnostics.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionBindings_ts[&quot;src/features/recognition-boarding/createRecognitionBindings.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionMedia_ts[&quot;src/features/recognition-boarding/createRecognitionMedia.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts[&quot;src/features/recognition-boarding/createRecognitionNavigator.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts[&quot;src/features/recognition-boarding/createRecognitionProvenance.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionScreens_ts[&quot;src/features/recognition-boarding/createRecognitionScreens.ts&quot;]
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts[&quot;src/features/recognition-boarding/normalizeRecognitionUrl.ts&quot;]
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts[&quot;src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts&quot;]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts[&quot;src/features/recognition-boarding/renderRecognitionBoardingPlan.ts&quot;]
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts[&quot;src/features/recognition-boarding/validateRecognitionComponents.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_planning_ts[&quot;src/planning.ts&quot;]
+  module_src_types_recognitionBoarding_ts[&quot;src/types/recognitionBoarding.ts&quot;]
   module_src_webBoardingPlan_ts[&quot;src/webBoardingPlan.ts&quot;]
   module_src_webInspection_ts[&quot;src/webInspection.ts&quot;]
   module_test_ankh_provider_test_ts[&quot;test/ankh.provider.test.ts&quot;]
   module_test_capabilities_public_import_test_ts[&quot;test/capabilities.public-import.test.ts&quot;]
   module_test_cli_test_ts[&quot;test/cli.test.ts&quot;]
   module_test_commands_test_ts[&quot;test/commands.test.ts&quot;]
+  module_test_fixtures_wordpress_recognition_json[&quot;test/fixtures/wordpress-recognition.json&quot;]
   module_test_package_test_ts[&quot;test/package.test.ts&quot;]
   module_test_planning_test_ts[&quot;test/planning.test.ts&quot;]
+  module_test_recognitionBoarding_test_ts[&quot;test/recognitionBoarding.test.ts&quot;]
   module_test_testSupport_ts[&quot;test/testSupport.ts&quot;]
   module_test_webInspection_test_ts[&quot;test/webInspection.test.ts&quot;]
   module_src_ankh_provider_ts --&gt; module_package_json
@@ -497,8 +1139,33 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_src_cli_index_ts --&gt; module_src_commandServices_ts
   module_src_commands_ts --&gt; module_src_cli_index_ts
   module_src_commands_ts --&gt; module_src_commandServices_ts
-  module_src_commands_ts --&gt; module_src_webInspection_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
+  module_src_commandServices_ts --&gt; module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_commandServices_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_commandServices_ts --&gt; module_src_webInspection_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_planning_ts --&gt; module_src_commandServices_ts
   module_src_planning_ts --&gt; module_src_webBoardingPlan_ts
   module_src_webInspection_ts --&gt; module_src_webBoardingPlan_ts
@@ -510,14 +1177,19 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_test_capabilities_public_import_test_ts --&gt; module_src_capabilities_index_ts
   module_test_cli_test_ts --&gt; module_package_json
   module_test_cli_test_ts --&gt; module_src_cli_index_ts
+  module_test_cli_test_ts --&gt; module_src_index_ts
+  module_test_cli_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_cli_test_ts --&gt; module_test_testSupport_ts
   module_test_commands_test_ts --&gt; module_src_commands_ts
-  module_test_commands_test_ts --&gt; module_src_webInspection_ts
+  module_test_commands_test_ts --&gt; module_src_index_ts
+  module_test_commands_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_commands_test_ts --&gt; module_test_testSupport_ts
   module_test_package_test_ts --&gt; module_package_json
   module_test_package_test_ts --&gt; module_src_capabilities_index_ts
   module_test_planning_test_ts --&gt; module_src_ankh_provider_ts
   module_test_planning_test_ts --&gt; module_src_capabilities_index_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_src_index_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_testSupport_ts --&gt; module_src_cli_index_ts
   module_test_testSupport_ts --&gt; module_src_commandServices_ts
   module_test_webInspection_test_ts --&gt; module_src_webBoardingPlan_ts
@@ -533,16 +1205,32 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commands_ts[&quot;src/commands.ts&quot;]
   module_src_commandServices_ts[&quot;src/commandServices.ts&quot;]
+  module_src_constants_recognitionBoarding_ts[&quot;src/constants/recognitionBoarding.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts[&quot;src/features/recognition-boarding/boardWebsiteRecognition.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts[&quot;src/features/recognition-boarding/boardWebsiteUrlAsync.ts&quot;]
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts[&quot;src/features/recognition-boarding/collectRecognitionDiagnostics.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionBindings_ts[&quot;src/features/recognition-boarding/createRecognitionBindings.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionMedia_ts[&quot;src/features/recognition-boarding/createRecognitionMedia.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts[&quot;src/features/recognition-boarding/createRecognitionNavigator.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts[&quot;src/features/recognition-boarding/createRecognitionProvenance.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionScreens_ts[&quot;src/features/recognition-boarding/createRecognitionScreens.ts&quot;]
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts[&quot;src/features/recognition-boarding/normalizeRecognitionUrl.ts&quot;]
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts[&quot;src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts&quot;]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts[&quot;src/features/recognition-boarding/renderRecognitionBoardingPlan.ts&quot;]
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts[&quot;src/features/recognition-boarding/validateRecognitionComponents.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_planning_ts[&quot;src/planning.ts&quot;]
+  module_src_types_recognitionBoarding_ts[&quot;src/types/recognitionBoarding.ts&quot;]
   module_src_webBoardingPlan_ts[&quot;src/webBoardingPlan.ts&quot;]
   module_src_webInspection_ts[&quot;src/webInspection.ts&quot;]
   module_test_ankh_provider_test_ts[&quot;test/ankh.provider.test.ts&quot;]
   module_test_capabilities_public_import_test_ts[&quot;test/capabilities.public-import.test.ts&quot;]
   module_test_cli_test_ts[&quot;test/cli.test.ts&quot;]
   module_test_commands_test_ts[&quot;test/commands.test.ts&quot;]
+  module_test_fixtures_wordpress_recognition_json[&quot;test/fixtures/wordpress-recognition.json&quot;]
   module_test_package_test_ts[&quot;test/package.test.ts&quot;]
   module_test_planning_test_ts[&quot;test/planning.test.ts&quot;]
+  module_test_recognitionBoarding_test_ts[&quot;test/recognitionBoarding.test.ts&quot;]
   module_test_testSupport_ts[&quot;test/testSupport.ts&quot;]
   module_test_webInspection_test_ts[&quot;test/webInspection.test.ts&quot;]
   module_src_ankh_provider_ts --&gt; module_package_json
@@ -554,8 +1242,33 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_src_cli_index_ts --&gt; module_src_commandServices_ts
   module_src_commands_ts --&gt; module_src_cli_index_ts
   module_src_commands_ts --&gt; module_src_commandServices_ts
-  module_src_commands_ts --&gt; module_src_webInspection_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_commands_ts --&gt; module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
+  module_src_commandServices_ts --&gt; module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_commandServices_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_commandServices_ts --&gt; module_src_webInspection_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts --&gt; module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --&gt; module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts --&gt; module_src_types_recognitionBoarding_ts
   module_src_planning_ts --&gt; module_src_commandServices_ts
   module_src_planning_ts --&gt; module_src_webBoardingPlan_ts
   module_src_webInspection_ts --&gt; module_src_webBoardingPlan_ts
@@ -567,14 +1280,19 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_test_capabilities_public_import_test_ts --&gt; module_src_capabilities_index_ts
   module_test_cli_test_ts --&gt; module_package_json
   module_test_cli_test_ts --&gt; module_src_cli_index_ts
+  module_test_cli_test_ts --&gt; module_src_index_ts
+  module_test_cli_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_cli_test_ts --&gt; module_test_testSupport_ts
   module_test_commands_test_ts --&gt; module_src_commands_ts
-  module_test_commands_test_ts --&gt; module_src_webInspection_ts
+  module_test_commands_test_ts --&gt; module_src_index_ts
+  module_test_commands_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_commands_test_ts --&gt; module_test_testSupport_ts
   module_test_package_test_ts --&gt; module_package_json
   module_test_package_test_ts --&gt; module_src_capabilities_index_ts
   module_test_planning_test_ts --&gt; module_src_ankh_provider_ts
   module_test_planning_test_ts --&gt; module_src_capabilities_index_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_src_index_ts
+  module_test_recognitionBoarding_test_ts --&gt; module_test_fixtures_wordpress_recognition_json
   module_test_testSupport_ts --&gt; module_src_cli_index_ts
   module_test_testSupport_ts --&gt; module_src_commandServices_ts
   module_test_webInspection_test_ts --&gt; module_src_webBoardingPlan_ts
@@ -592,18 +1310,59 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commands_ts[&quot;src/commands.ts&quot;]
   module_src_commandServices_ts[&quot;src/commandServices.ts&quot;]
+  module_src_constants_recognitionBoarding_ts[&quot;src/constants/recognitionBoarding.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts[&quot;src/features/recognition-boarding/boardWebsiteRecognition.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts[&quot;src/features/recognition-boarding/boardWebsiteUrlAsync.ts&quot;]
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts[&quot;src/features/recognition-boarding/collectRecognitionDiagnostics.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionBindings_ts[&quot;src/features/recognition-boarding/createRecognitionBindings.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionMedia_ts[&quot;src/features/recognition-boarding/createRecognitionMedia.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts[&quot;src/features/recognition-boarding/createRecognitionNavigator.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts[&quot;src/features/recognition-boarding/createRecognitionProvenance.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionScreens_ts[&quot;src/features/recognition-boarding/createRecognitionScreens.ts&quot;]
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts[&quot;src/features/recognition-boarding/normalizeRecognitionUrl.ts&quot;]
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts[&quot;src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts&quot;]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts[&quot;src/features/recognition-boarding/renderRecognitionBoardingPlan.ts&quot;]
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts[&quot;src/features/recognition-boarding/validateRecognitionComponents.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_planning_ts[&quot;src/planning.ts&quot;]
+  module_src_types_recognitionBoarding_ts[&quot;src/types/recognitionBoarding.ts&quot;]
   module_src_webBoardingPlan_ts[&quot;src/webBoardingPlan.ts&quot;]
   module_src_webInspection_ts[&quot;src/webInspection.ts&quot;]
   module_test_ankh_provider_test_ts[&quot;test/ankh.provider.test.ts&quot;]
   module_test_capabilities_public_import_test_ts[&quot;test/capabilities.public-import.test.ts&quot;]
   module_test_cli_test_ts[&quot;test/cli.test.ts&quot;]
   module_test_commands_test_ts[&quot;test/commands.test.ts&quot;]
+  module_test_fixtures_wordpress_recognition_json[&quot;test/fixtures/wordpress-recognition.json&quot;]
   module_test_package_test_ts[&quot;test/package.test.ts&quot;]
   module_test_planning_test_ts[&quot;test/planning.test.ts&quot;]
+  module_test_recognitionBoarding_test_ts[&quot;test/recognitionBoarding.test.ts&quot;]
   module_test_testSupport_ts[&quot;test/testSupport.ts&quot;]
   module_test_webInspection_test_ts[&quot;test/webInspection.test.ts&quot;]
+  export_boardWebsiteRecognition[&quot;boardWebsiteRecognition&quot;]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; export_boardWebsiteRecognition
+  export_boardWebsiteRecognition -.-&gt; export_RecognitionBoardingResult
+  export_boardWebsiteUrlAsync[&quot;boardWebsiteUrlAsync&quot;]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; export_boardWebsiteUrlAsync
+  export_boardWebsiteUrlAsync -.-&gt; export_RecognitionBoardingResult
+  export_RecognitionBoardingDiagnostic[&quot;RecognitionBoardingDiagnostic&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingDiagnostic
+  export_RecognitionBoardingNodeProvenance[&quot;RecognitionBoardingNodeProvenance&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingNodeProvenance
+  export_RecognitionBoardingPlan[&quot;RecognitionBoardingPlan&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingPlan
+  export_RecognitionBoardingPlan -.-&gt; export_RecognitionBoardingDiagnostic
+  export_RecognitionBoardingPlan -.-&gt; export_RecognitionBoardingProvenance
+  export_RecognitionBoardingProvenance[&quot;RecognitionBoardingProvenance&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingProvenance
+  export_RecognitionBoardingProvenance -.-&gt; export_RecognitionBoardingScreenProvenance
+  export_RecognitionBoardingResult[&quot;RecognitionBoardingResult&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingResult
+  export_RecognitionBoardingScreenProvenance[&quot;RecognitionBoardingScreenProvenance&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingScreenProvenance
+  export_RecognitionBoardingScreenProvenance -.-&gt; export_RecognitionBoardingNodeProvenance
+  export_renderRecognitionBoardingPlan[&quot;renderRecognitionBoardingPlan&quot;]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --&gt; export_renderRecognitionBoardingPlan
+  export_renderRecognitionBoardingPlan -.-&gt; export_RecognitionBoardingPlan
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -615,18 +1374,59 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
   module_src_cli_index_ts[&quot;src/cli/index.ts&quot;]
   module_src_commands_ts[&quot;src/commands.ts&quot;]
   module_src_commandServices_ts[&quot;src/commandServices.ts&quot;]
+  module_src_constants_recognitionBoarding_ts[&quot;src/constants/recognitionBoarding.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts[&quot;src/features/recognition-boarding/boardWebsiteRecognition.ts&quot;]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts[&quot;src/features/recognition-boarding/boardWebsiteUrlAsync.ts&quot;]
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts[&quot;src/features/recognition-boarding/collectRecognitionDiagnostics.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionBindings_ts[&quot;src/features/recognition-boarding/createRecognitionBindings.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionMedia_ts[&quot;src/features/recognition-boarding/createRecognitionMedia.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts[&quot;src/features/recognition-boarding/createRecognitionNavigator.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts[&quot;src/features/recognition-boarding/createRecognitionProvenance.ts&quot;]
+  module_src_features_recognition_boarding_createRecognitionScreens_ts[&quot;src/features/recognition-boarding/createRecognitionScreens.ts&quot;]
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts[&quot;src/features/recognition-boarding/normalizeRecognitionUrl.ts&quot;]
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts[&quot;src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts&quot;]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts[&quot;src/features/recognition-boarding/renderRecognitionBoardingPlan.ts&quot;]
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts[&quot;src/features/recognition-boarding/validateRecognitionComponents.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_planning_ts[&quot;src/planning.ts&quot;]
+  module_src_types_recognitionBoarding_ts[&quot;src/types/recognitionBoarding.ts&quot;]
   module_src_webBoardingPlan_ts[&quot;src/webBoardingPlan.ts&quot;]
   module_src_webInspection_ts[&quot;src/webInspection.ts&quot;]
   module_test_ankh_provider_test_ts[&quot;test/ankh.provider.test.ts&quot;]
   module_test_capabilities_public_import_test_ts[&quot;test/capabilities.public-import.test.ts&quot;]
   module_test_cli_test_ts[&quot;test/cli.test.ts&quot;]
   module_test_commands_test_ts[&quot;test/commands.test.ts&quot;]
+  module_test_fixtures_wordpress_recognition_json[&quot;test/fixtures/wordpress-recognition.json&quot;]
   module_test_package_test_ts[&quot;test/package.test.ts&quot;]
   module_test_planning_test_ts[&quot;test/planning.test.ts&quot;]
+  module_test_recognitionBoarding_test_ts[&quot;test/recognitionBoarding.test.ts&quot;]
   module_test_testSupport_ts[&quot;test/testSupport.ts&quot;]
   module_test_webInspection_test_ts[&quot;test/webInspection.test.ts&quot;]
+  export_boardWebsiteRecognition[&quot;boardWebsiteRecognition&quot;]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --&gt; export_boardWebsiteRecognition
+  export_boardWebsiteRecognition -.-&gt; export_RecognitionBoardingResult
+  export_boardWebsiteUrlAsync[&quot;boardWebsiteUrlAsync&quot;]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --&gt; export_boardWebsiteUrlAsync
+  export_boardWebsiteUrlAsync -.-&gt; export_RecognitionBoardingResult
+  export_RecognitionBoardingDiagnostic[&quot;RecognitionBoardingDiagnostic&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingDiagnostic
+  export_RecognitionBoardingNodeProvenance[&quot;RecognitionBoardingNodeProvenance&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingNodeProvenance
+  export_RecognitionBoardingPlan[&quot;RecognitionBoardingPlan&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingPlan
+  export_RecognitionBoardingPlan -.-&gt; export_RecognitionBoardingDiagnostic
+  export_RecognitionBoardingPlan -.-&gt; export_RecognitionBoardingProvenance
+  export_RecognitionBoardingProvenance[&quot;RecognitionBoardingProvenance&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingProvenance
+  export_RecognitionBoardingProvenance -.-&gt; export_RecognitionBoardingScreenProvenance
+  export_RecognitionBoardingResult[&quot;RecognitionBoardingResult&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingResult
+  export_RecognitionBoardingScreenProvenance[&quot;RecognitionBoardingScreenProvenance&quot;]
+  module_src_types_recognitionBoarding_ts --&gt; export_RecognitionBoardingScreenProvenance
+  export_RecognitionBoardingScreenProvenance -.-&gt; export_RecognitionBoardingNodeProvenance
+  export_renderRecognitionBoardingPlan[&quot;renderRecognitionBoardingPlan&quot;]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --&gt; export_renderRecognitionBoardingPlan
+  export_renderRecognitionBoardingPlan -.-&gt; export_RecognitionBoardingPlan
 </pre>
     </details>
   </article><article class="item" data-search="ankhorage-board sequence diagrams/sequences/ankhorage-board.mmd">
@@ -717,39 +1517,55 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
       <h2>src/commands.ts</h2>
       <article class="item" data-search="createProviderManifestCommands src/commands.ts ">
     <h3>createProviderManifestCommands</h3>
-    <p class="muted"><code>src/commands.ts:41:1</code></p>
+    <p class="muted"><code>src/commands.ts:44:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createProviderHandlers src/commands.ts ">
     <h3>createProviderHandlers</h3>
-    <p class="muted"><code>src/commands.ts:49:1</code></p>
+    <p class="muted"><code>src/commands.ts:52:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveBoardCommand src/commands.ts ">
     <h3>resolveBoardCommand</h3>
-    <p class="muted"><code>src/commands.ts:59:1</code></p>
+    <p class="muted"><code>src/commands.ts:62:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="runBoardCommand src/commands.ts ">
     <h3>runBoardCommand</h3>
-    <p class="muted"><code>src/commands.ts:74:1</code></p>
+    <p class="muted"><code>src/commands.ts:77:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="runWebBoardCommand src/commands.ts ">
     <h3>runWebBoardCommand</h3>
-    <p class="muted"><code>src/commands.ts:102:1</code></p>
+    <p class="muted"><code>src/commands.ts:105:1</code></p>
     <p class="empty">No description available.</p>
+</article><article class="item" data-search="parseRecognitionArgs src/commands.ts Parses `--recognition &lt;file&gt;` with an optional `--plan`; any other argument is rejected.">
+    <h3>parseRecognitionArgs</h3>
+    <p class="muted"><code>src/commands.ts:150:1</code></p>
+    <p>Parses `--recognition &lt;file&gt;` with an optional `--plan`; any other argument is rejected.</p>
+</article><article class="item" data-search="runRecognitionBoardCommand src/commands.ts Boards a pre-recognized website JSON file without any network or scraper dependency.">
+    <h3>runRecognitionBoardCommand</h3>
+    <p class="muted"><code>src/commands.ts:173:1</code></p>
+    <p>Boards a pre-recognized website JSON file without any network or scraper dependency.</p>
+</article><article class="item" data-search="runUrlBoardCommand src/commands.ts Boards a URL through the released scraper and Rules Design recognition pipeline.">
+    <h3>runUrlBoardCommand</h3>
+    <p class="muted"><code>src/commands.ts:209:1</code></p>
+    <p>Boards a URL through the released scraper and Rules Design recognition pipeline.</p>
+</article><article class="item" data-search="writeRecognitionFailure src/commands.ts Emits structured diagnostics for a rejected URL or recognition document without throwing.">
+    <h3>writeRecognitionFailure</h3>
+    <p class="muted"><code>src/commands.ts:227:1</code></p>
+    <p>Emits structured diagnostics for a rejected URL or recognition document without throwing.</p>
 </article><article class="item" data-search="matchesPath src/commands.ts ">
     <h3>matchesPath</h3>
-    <p class="muted"><code>src/commands.ts:132:1</code></p>
+    <p class="muted"><code>src/commands.ts:236:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readExactSourceArg src/commands.ts ">
     <h3>readExactSourceArg</h3>
-    <p class="muted"><code>src/commands.ts:140:1</code></p>
+    <p class="muted"><code>src/commands.ts:244:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="renderUsageError src/commands.ts ">
     <h3>renderUsageError</h3>
-    <p class="muted"><code>src/commands.ts:153:1</code></p>
+    <p class="muted"><code>src/commands.ts:257:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="parseWebCommandArgs src/commands.ts ">
     <h3>parseWebCommandArgs</h3>
-    <p class="muted"><code>src/commands.ts:172:1</code></p>
+    <p class="muted"><code>src/commands.ts:276:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -758,12 +1574,268 @@ Project creation, crawling, and root CLI sugar remain deferred.</p>
       <h2>src/commandServices.ts</h2>
       <article class="item" data-search="createDefaultBoardCommandServices src/commandServices.ts ">
     <h3>createDefaultBoardCommandServices</h3>
-    <p class="muted"><code>src/commandServices.ts:13:1</code></p>
+    <p class="muted"><code>src/commandServices.ts:18:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="parseFixtureStatus src/commandServices.ts ">
     <h3>parseFixtureStatus</h3>
-    <p class="muted"><code>src/commandServices.ts:57:1</code></p>
+    <p class="muted"><code>src/commandServices.ts:64:1</code></p>
     <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-boardwebsiterecognition-ts" class="view" data-view="src/features/recognition-boarding/boardWebsiteRecognition.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/boardWebsiteRecognition.ts</h2>
+      <article class="item" data-search="createSlug src/features/recognition-boarding/boardWebsiteRecognition.ts Derives a stable app slug from the source host name.">
+    <h3>createSlug</h3>
+    <p class="muted"><code>src/features/recognition-boarding/boardWebsiteRecognition.ts:17:1</code></p>
+    <p>Derives a stable app slug from the source host name.</p>
+</article><article class="item" data-search="boardWebsiteRecognition src/features/recognition-boarding/boardWebsiteRecognition.ts Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.">
+    <h3>boardWebsiteRecognition</h3>
+    <p class="muted"><code>src/features/recognition-boarding/boardWebsiteRecognition.ts:27:1</code></p>
+    <p>Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.</p>
+</article><article class="item" data-search="createRecognitionManifest src/features/recognition-boarding/boardWebsiteRecognition.ts Creates the complete manifest draft from the recognized source and canonical component mappings.">
+    <h3>createRecognitionManifest</h3>
+    <p class="muted"><code>src/features/recognition-boarding/boardWebsiteRecognition.ts:64:1</code></p>
+    <p>Creates the complete manifest draft from the recognized source and canonical component mappings.</p>
+</article><article class="item" data-search="createManifestFailure src/features/recognition-boarding/boardWebsiteRecognition.ts Converts a contracts-level manifest parse failure into controlled boarding diagnostics.">
+    <h3>createManifestFailure</h3>
+    <p class="muted"><code>src/features/recognition-boarding/boardWebsiteRecognition.ts:99:1</code></p>
+    <p>Converts a contracts-level manifest parse failure into controlled boarding diagnostics.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-boardwebsiteurlasync-ts" class="view" data-view="src/features/recognition-boarding/boardWebsiteUrlAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/boardWebsiteUrlAsync.ts</h2>
+      <article class="item" data-search="boardWebsiteUrlAsync src/features/recognition-boarding/boardWebsiteUrlAsync.ts Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.">
+    <h3>boardWebsiteUrlAsync</h3>
+    <p class="muted"><code>src/features/recognition-boarding/boardWebsiteUrlAsync.ts:9:1</code></p>
+    <p>Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.</p>
+</article><article class="item" data-search="toDiagnosticMessage src/features/recognition-boarding/boardWebsiteUrlAsync.ts Produces a non-sensitive diagnostic from an unavailable crawler or recognition pipeline.">
+    <h3>toDiagnosticMessage</h3>
+    <p class="muted"><code>src/features/recognition-boarding/boardWebsiteUrlAsync.ts:30:1</code></p>
+    <p>Produces a non-sensitive diagnostic from an unavailable crawler or recognition pipeline.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-collectrecognitiondiagnostics-ts" class="view" data-view="src/features/recognition-boarding/collectRecognitionDiagnostics.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/collectRecognitionDiagnostics.ts</h2>
+      <article class="item" data-search="flattenTree src/features/recognition-boarding/collectRecognitionDiagnostics.ts Flattens a UiNode tree in document order.">
+    <h3>flattenTree</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:14:1</code></p>
+    <p>Flattens a UiNode tree in document order.</p>
+</article><article class="item" data-search="diagnoseUnresolved src/features/recognition-boarding/collectRecognitionDiagnostics.ts Reports a source node the recognizer could not map, so it never disappears silently.">
+    <h3>diagnoseUnresolved</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:19:1</code></p>
+    <p>Reports a source node the recognizer could not map, so it never disappears silently.</p>
+</article><article class="item" data-search="diagnoseRepresentation src/features/recognition-boarding/collectRecognitionDiagnostics.ts Reports behavior the draft cannot represent: substituted components, viewport variants and unbound interactions.">
+    <h3>diagnoseRepresentation</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:40:1</code></p>
+    <p>Reports behavior the draft cannot represent: substituted components, viewport variants and unbound interactions.</p>
+</article><article class="item" data-search="diagnoseLink src/features/recognition-boarding/collectRecognitionDiagnostics.ts Reports a same-site link whose target page was not recognized.">
+    <h3>diagnoseLink</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:84:1</code></p>
+    <p>Reports a same-site link whose target page was not recognized.</p>
+</article><article class="item" data-search="diagnosePage src/features/recognition-boarding/collectRecognitionDiagnostics.ts Reports every page-level finding: incompleteness, per-node mapping gaps and unknown tree nodes.">
+    <h3>diagnosePage</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:112:1</code></p>
+    <p>Reports every page-level finding: incompleteness, per-node mapping gaps and unknown tree nodes.</p>
+</article><article class="item" data-search="diagnoseDocument src/features/recognition-boarding/collectRecognitionDiagnostics.ts Reports document-level content that has no AppManifest destination.">
+    <h3>diagnoseDocument</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:153:1</code></p>
+    <p>Reports document-level content that has no AppManifest destination.</p>
+</article><article class="item" data-search="collectRecognitionDiagnostics src/features/recognition-boarding/collectRecognitionDiagnostics.ts Collects deterministic, document-ordered diagnostics for everything the draft could not represent.">
+    <h3>collectRecognitionDiagnostics</h3>
+    <p class="muted"><code>src/features/recognition-boarding/collectRecognitionDiagnostics.ts:194:1</code></p>
+    <p>Collects deterministic, document-ordered diagnostics for everything the draft could not represent.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-createrecognitionbindings-ts" class="view" data-view="src/features/recognition-boarding/createRecognitionBindings.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/createRecognitionBindings.ts</h2>
+      <article class="item" data-search="createRecognitionBindings src/features/recognition-boarding/createRecognitionBindings.ts Connects same-site ZORA Link presses to the released Navigator action capability.">
+    <h3>createRecognitionBindings</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionBindings.ts:7:1</code></p>
+    <p>Connects same-site ZORA Link presses to the released Navigator action capability.</p>
+</article><article class="item" data-search="collectLinks src/features/recognition-boarding/createRecognitionBindings.ts Collects every UiNode in document order without changing the recognized tree.">
+    <h3>collectLinks</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionBindings.ts:57:1</code></p>
+    <p>Collects every UiNode in document order without changing the recognized tree.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-createrecognitionmedia-ts" class="view" data-view="src/features/recognition-boarding/createRecognitionMedia.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/createRecognitionMedia.ts</h2>
+      <article class="item" data-search="isObservedMedia src/features/recognition-boarding/createRecognitionMedia.ts Narrows a retained `media` prop entry to its url and kind.">
+    <h3>isObservedMedia</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionMedia.ts:13:1</code></p>
+    <p>Narrows a retained `media` prop entry to its url and kind.</p>
+</article><article class="item" data-search="collectObservedMediaKinds src/features/recognition-boarding/createRecognitionMedia.ts Collects the observed media kind for each URL from the `media` props the recognition retained on its nodes.">
+    <h3>collectObservedMediaKinds</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionMedia.ts:25:1</code></p>
+    <p>Collects the observed media kind for each URL from the `media` props the recognition retained on its nodes.</p>
+</article><article class="item" data-search="mapMedia src/features/recognition-boarding/createRecognitionMedia.ts Maps one recognized media entry to an asset, or explains why it stays only in the node props.">
+    <h3>mapMedia</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionMedia.ts:43:1</code></p>
+    <p>Maps one recognized media entry to an asset, or explains why it stays only in the node props.</p>
+</article><article class="item" data-search="createRecognitionMedia src/features/recognition-boarding/createRecognitionMedia.ts Builds the app media pool from recognized media that already carry an app asset reference.">
+    <h3>createRecognitionMedia</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionMedia.ts:73:1</code></p>
+    <p>Builds the app media pool from recognized media that already carry an app asset reference.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-createrecognitionnavigator-ts" class="view" data-view="src/features/recognition-boarding/createRecognitionNavigator.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/createRecognitionNavigator.ts</h2>
+      <article class="item" data-search="createRecognitionNavigator src/features/recognition-boarding/createRecognitionNavigator.ts Builds one stack route per recognized page, labelled by the observed navigation entry that targets it.">
+    <h3>createRecognitionNavigator</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionNavigator.ts:7:1</code></p>
+    <p>Builds one stack route per recognized page, labelled by the observed navigation entry that targets it.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-createrecognitionprovenance-ts" class="view" data-view="src/features/recognition-boarding/createRecognitionProvenance.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/createRecognitionProvenance.ts</h2>
+      <article class="item" data-search="createRecognitionProvenance src/features/recognition-boarding/createRecognitionProvenance.ts Retains source identity, confidence, responsive variants, tokens and media so a draft can be traced back.">
+    <h3>createRecognitionProvenance</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionProvenance.ts:6:1</code></p>
+    <p>Retains source identity, confidence, responsive variants, tokens and media so a draft can be traced back.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-createrecognitionscreens-ts" class="view" data-view="src/features/recognition-boarding/createRecognitionScreens.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/createRecognitionScreens.ts</h2>
+      <article class="item" data-search="createScreenName src/features/recognition-boarding/createRecognitionScreens.ts Derives a readable screen name from the last path segment of a page.">
+    <h3>createScreenName</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionScreens.ts:5:1</code></p>
+    <p>Derives a readable screen name from the last path segment of a page.</p>
+</article><article class="item" data-search="decodeRecognitionSegment src/features/recognition-boarding/createRecognitionScreens.ts Decodes a route segment when it is valid URI syntax, retaining malformed source text verbatim.">
+    <h3>decodeRecognitionSegment</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionScreens.ts:19:1</code></p>
+    <p>Decodes a route segment when it is valid URI syntax, retaining malformed source text verbatim.</p>
+</article><article class="item" data-search="createRecognitionScreens src/features/recognition-boarding/createRecognitionScreens.ts Maps every recognized page to a `ScreenSpec` with stable ids and canonical ZORA prop names.">
+    <h3>createRecognitionScreens</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionScreens.ts:28:1</code></p>
+    <p>Maps every recognized page to a `ScreenSpec` with stable ids and canonical ZORA prop names.</p>
+</article><article class="item" data-search="mapRecognitionNode src/features/recognition-boarding/createRecognitionScreens.ts Normalizes the released recognition aliases to the corresponding published ZORA prop names.">
+    <h3>mapRecognitionNode</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionScreens.ts:41:1</code></p>
+    <p>Normalizes the released recognition aliases to the corresponding published ZORA prop names.</p>
+</article><article class="item" data-search="mapRecognitionProps src/features/recognition-boarding/createRecognitionScreens.ts Maps only recognition aliases whose ZORA equivalents are explicitly published.">
+    <h3>mapRecognitionProps</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionScreens.ts:54:1</code></p>
+    <p>Maps only recognition aliases whose ZORA equivalents are explicitly published.</p>
+</article><article class="item" data-search="mapRecognitionPropName src/features/recognition-boarding/createRecognitionScreens.ts Resolves one explicitly supported recognition prop alias without dynamic registry access.">
+    <h3>mapRecognitionPropName</h3>
+    <p class="muted"><code>src/features/recognition-boarding/createRecognitionScreens.ts:73:1</code></p>
+    <p>Resolves one explicitly supported recognition prop alias without dynamic registry access.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-normalizerecognitionurl-ts" class="view" data-view="src/features/recognition-boarding/normalizeRecognitionUrl.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/normalizeRecognitionUrl.ts</h2>
+      <article class="item" data-search="normalizeRecognitionUrl src/features/recognition-boarding/normalizeRecognitionUrl.ts Normalizes a URL for page identity comparison by dropping the hash and a trailing slash; unparseable input is kept as-is.">
+    <h3>normalizeRecognitionUrl</h3>
+    <p class="muted"><code>src/features/recognition-boarding/normalizeRecognitionUrl.ts:2:1</code></p>
+    <p>Normalizes a URL for page identity comparison by dropping the hash and a trailing slash; unparseable input is kept as-is.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-parsewebsiterecognitiondocument-ts" class="view" data-view="src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts</h2>
+      <article class="item" data-search="isAbsoluteUrl src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks that an absolute URL string parses.">
+    <h3>isAbsoluteUrl</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:8:1</code></p>
+    <p>Checks that an absolute URL string parses.</p>
+</article><article class="item" data-search="parseWebsiteRecognitionDocument src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Validates untrusted JSON as a `WebsiteRecognitionDocument` with an explicit failure message.">
+    <h3>parseWebsiteRecognitionDocument</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:13:1</code></p>
+    <p>Validates untrusted JSON as a `WebsiteRecognitionDocument` with an explicit failure message.</p>
+</article><article class="item" data-search="isObject src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Narrows unknown input to a plain object without trusting its keys.">
+    <h3>isObject</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:38:1</code></p>
+    <p>Narrows unknown input to a plain object without trusting its keys.</p>
+</article><article class="item" data-search="isNonEmptyString src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks that a value is a non-empty string.">
+    <h3>isNonEmptyString</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:43:1</code></p>
+    <p>Checks that a value is a non-empty string.</p>
+</article><article class="item" data-search="isStringArray src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks that a value is an array of strings.">
+    <h3>isStringArray</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:48:1</code></p>
+    <p>Checks that a value is an array of strings.</p>
+</article><article class="item" data-search="isRecognizedProp src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks one retained prop entry by the name Board reads.">
+    <h3>isRecognizedProp</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:53:1</code></p>
+    <p>Checks one retained prop entry by the name Board reads.</p>
+</article><article class="item" data-search="isResponsiveVariant src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks one viewport-specific variant and its retained props.">
+    <h3>isResponsiveVariant</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:58:1</code></p>
+    <p>Checks one viewport-specific variant and its retained props.</p>
+</article><article class="item" data-search="isNavigationItem src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks one observed navigation entry by the fields Board reads.">
+    <h3>isNavigationItem</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:68:1</code></p>
+    <p>Checks one observed navigation entry by the fields Board reads.</p>
+</article><article class="item" data-search="isRecognizedMedia src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks one recognized media entry and its optional app asset reference.">
+    <h3>isRecognizedMedia</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:78:1</code></p>
+    <p>Checks one recognized media entry and its optional app asset reference.</p>
+</article><article class="item" data-search="isRecognizedNode src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks the recognized-node metadata shape Board consumes.">
+    <h3>isRecognizedNode</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:89:1</code></p>
+    <p>Checks the recognized-node metadata shape Board consumes.</p>
+</article><article class="item" data-search="isUiTree src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks a recursive UiNode tree for the identity fields Board relies on.">
+    <h3>isUiTree</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:109:1</code></p>
+    <p>Checks a recursive UiNode tree for the identity fields Board relies on.</p>
+</article><article class="item" data-search="isPageRecognition src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks one recognized page, its root UiNode tree and its node metadata.">
+    <h3>isPageRecognition</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:121:1</code></p>
+    <p>Checks one recognized page, its root UiNode tree and its node metadata.</p>
+</article><article class="item" data-search="hasDocumentIdentity src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks the site identity and the document metadata strings Board reads.">
+    <h3>hasDocumentIdentity</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:134:1</code></p>
+    <p>Checks the site identity and the document metadata strings Board reads.</p>
+</article><article class="item" data-search="isRecognitionDocument src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts Checks the document-level fields Board reads, including every navigation, media and page entry.">
+    <h3>isRecognitionDocument</h3>
+    <p class="muted"><code>src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts:148:1</code></p>
+    <p>Checks the document-level fields Board reads, including every navigation, media and page entry.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-renderrecognitionboardingplan-ts" class="view" data-view="src/features/recognition-boarding/renderRecognitionBoardingPlan.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/renderRecognitionBoardingPlan.ts</h2>
+      <article class="item" data-search="renderRecognitionBoardingPlan src/features/recognition-boarding/renderRecognitionBoardingPlan.ts Renders a boarding plan as deterministic, newline-terminated JSON.">
+    <h3>renderRecognitionBoardingPlan</h3>
+    <p class="muted"><code>src/features/recognition-boarding/renderRecognitionBoardingPlan.ts:4:1</code></p>
+    <p>Renders a boarding plan as deterministic, newline-terminated JSON.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-recognition-boarding-validaterecognitioncomponents-ts" class="view" data-view="src/features/recognition-boarding/validateRecognitionComponents.ts" hidden>
+    <section class="panel">
+      <h2>src/features/recognition-boarding/validateRecognitionComponents.ts</h2>
+      <article class="item" data-search="validateRecognitionComponents src/features/recognition-boarding/validateRecognitionComponents.ts Validates recognized screen trees against the released ZORA component metadata.">
+    <h3>validateRecognitionComponents</h3>
+    <p class="muted"><code>src/features/recognition-boarding/validateRecognitionComponents.ts:7:1</code></p>
+    <p>Validates recognized screen trees against the released ZORA component metadata.</p>
+</article><article class="item" data-search="validateNode src/features/recognition-boarding/validateRecognitionComponents.ts Validates one node, its declared props and its placement beneath the parent component.">
+    <h3>validateNode</h3>
+    <p class="muted"><code>src/features/recognition-boarding/validateRecognitionComponents.ts:19:1</code></p>
+    <p>Validates one node, its declared props and its placement beneath the parent component.</p>
+</article><article class="item" data-search="unsupportedComponentDiagnostic src/features/recognition-boarding/validateRecognitionComponents.ts Reports a node absent from the released ZORA registry.">
+    <h3>unsupportedComponentDiagnostic</h3>
+    <p class="muted"><code>src/features/recognition-boarding/validateRecognitionComponents.ts:44:1</code></p>
+    <p>Reports a node absent from the released ZORA registry.</p>
+</article><article class="item" data-search="componentMetadataDiagnostics src/features/recognition-boarding/validateRecognitionComponents.ts Reports direct-manifest eligibility.">
+    <h3>componentMetadataDiagnostics</h3>
+    <p class="muted"><code>src/features/recognition-boarding/validateRecognitionComponents.ts:58:1</code></p>
+    <p>Reports direct-manifest eligibility.</p>
+</article><article class="item" data-search="componentPropDiagnostics src/features/recognition-boarding/validateRecognitionComponents.ts Reports props absent from the published component contract.">
+    <h3>componentPropDiagnostics</h3>
+    <p class="muted"><code>src/features/recognition-boarding/validateRecognitionComponents.ts:77:1</code></p>
+    <p>Reports props absent from the published component contract.</p>
+</article><article class="item" data-search="componentPlacementDiagnostics src/features/recognition-boarding/validateRecognitionComponents.ts Reports an invalid parent-child combination.">
+    <h3>componentPlacementDiagnostics</h3>
+    <p class="muted"><code>src/features/recognition-boarding/validateRecognitionComponents.ts:98:1</code></p>
+    <p>Reports an invalid parent-child combination.</p>
 </article>
     </section>
   </section><section id="view-src-planning-ts" class="view" data-view="src/planning.ts" hidden>

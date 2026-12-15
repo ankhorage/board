@@ -6,16 +6,32 @@ graph LR
   module_src_cli_index_ts["src/cli/index.ts"]
   module_src_commands_ts["src/commands.ts"]
   module_src_commandServices_ts["src/commandServices.ts"]
+  module_src_constants_recognitionBoarding_ts["src/constants/recognitionBoarding.ts"]
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts["src/features/recognition-boarding/boardWebsiteRecognition.ts"]
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts["src/features/recognition-boarding/boardWebsiteUrlAsync.ts"]
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts["src/features/recognition-boarding/collectRecognitionDiagnostics.ts"]
+  module_src_features_recognition_boarding_createRecognitionBindings_ts["src/features/recognition-boarding/createRecognitionBindings.ts"]
+  module_src_features_recognition_boarding_createRecognitionMedia_ts["src/features/recognition-boarding/createRecognitionMedia.ts"]
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts["src/features/recognition-boarding/createRecognitionNavigator.ts"]
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts["src/features/recognition-boarding/createRecognitionProvenance.ts"]
+  module_src_features_recognition_boarding_createRecognitionScreens_ts["src/features/recognition-boarding/createRecognitionScreens.ts"]
+  module_src_features_recognition_boarding_normalizeRecognitionUrl_ts["src/features/recognition-boarding/normalizeRecognitionUrl.ts"]
+  module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts["src/features/recognition-boarding/parseWebsiteRecognitionDocument.ts"]
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts["src/features/recognition-boarding/renderRecognitionBoardingPlan.ts"]
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts["src/features/recognition-boarding/validateRecognitionComponents.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_planning_ts["src/planning.ts"]
+  module_src_types_recognitionBoarding_ts["src/types/recognitionBoarding.ts"]
   module_src_webBoardingPlan_ts["src/webBoardingPlan.ts"]
   module_src_webInspection_ts["src/webInspection.ts"]
   module_test_ankh_provider_test_ts["test/ankh.provider.test.ts"]
   module_test_capabilities_public_import_test_ts["test/capabilities.public-import.test.ts"]
   module_test_cli_test_ts["test/cli.test.ts"]
   module_test_commands_test_ts["test/commands.test.ts"]
+  module_test_fixtures_wordpress_recognition_json["test/fixtures/wordpress-recognition.json"]
   module_test_package_test_ts["test/package.test.ts"]
   module_test_planning_test_ts["test/planning.test.ts"]
+  module_test_recognitionBoarding_test_ts["test/recognitionBoarding.test.ts"]
   module_test_testSupport_ts["test/testSupport.ts"]
   module_test_webInspection_test_ts["test/webInspection.test.ts"]
   module_src_ankh_provider_ts --> module_package_json
@@ -27,8 +43,33 @@ graph LR
   module_src_cli_index_ts --> module_src_commandServices_ts
   module_src_commands_ts --> module_src_cli_index_ts
   module_src_commands_ts --> module_src_commandServices_ts
-  module_src_commands_ts --> module_src_webInspection_ts
+  module_src_commands_ts --> module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_commands_ts --> module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts
+  module_src_commandServices_ts --> module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts
+  module_src_commandServices_ts --> module_src_types_recognitionBoarding_ts
   module_src_commandServices_ts --> module_src_webInspection_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_createRecognitionBindings_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_createRecognitionMedia_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_createRecognitionNavigator_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_createRecognitionProvenance_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_createRecognitionScreens_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_parseWebsiteRecognitionDocument_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_features_recognition_boarding_validateRecognitionComponents_ts
+  module_src_features_recognition_boarding_boardWebsiteRecognition_ts --> module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --> module_src_features_recognition_boarding_boardWebsiteRecognition_ts
+  module_src_features_recognition_boarding_boardWebsiteUrlAsync_ts --> module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --> module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --> module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_collectRecognitionDiagnostics_ts --> module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionBindings_ts --> module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --> module_src_constants_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionMedia_ts --> module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_createRecognitionNavigator_ts --> module_src_features_recognition_boarding_normalizeRecognitionUrl_ts
+  module_src_features_recognition_boarding_createRecognitionProvenance_ts --> module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_renderRecognitionBoardingPlan_ts --> module_src_types_recognitionBoarding_ts
+  module_src_features_recognition_boarding_validateRecognitionComponents_ts --> module_src_types_recognitionBoarding_ts
   module_src_planning_ts --> module_src_commandServices_ts
   module_src_planning_ts --> module_src_webBoardingPlan_ts
   module_src_webInspection_ts --> module_src_webBoardingPlan_ts
@@ -40,14 +81,19 @@ graph LR
   module_test_capabilities_public_import_test_ts --> module_src_capabilities_index_ts
   module_test_cli_test_ts --> module_package_json
   module_test_cli_test_ts --> module_src_cli_index_ts
+  module_test_cli_test_ts --> module_src_index_ts
+  module_test_cli_test_ts --> module_test_fixtures_wordpress_recognition_json
   module_test_cli_test_ts --> module_test_testSupport_ts
   module_test_commands_test_ts --> module_src_commands_ts
-  module_test_commands_test_ts --> module_src_webInspection_ts
+  module_test_commands_test_ts --> module_src_index_ts
+  module_test_commands_test_ts --> module_test_fixtures_wordpress_recognition_json
   module_test_commands_test_ts --> module_test_testSupport_ts
   module_test_package_test_ts --> module_package_json
   module_test_package_test_ts --> module_src_capabilities_index_ts
   module_test_planning_test_ts --> module_src_ankh_provider_ts
   module_test_planning_test_ts --> module_src_capabilities_index_ts
+  module_test_recognitionBoarding_test_ts --> module_src_index_ts
+  module_test_recognitionBoarding_test_ts --> module_test_fixtures_wordpress_recognition_json
   module_test_testSupport_ts --> module_src_cli_index_ts
   module_test_testSupport_ts --> module_src_commandServices_ts
   module_test_webInspection_test_ts --> module_src_webBoardingPlan_ts

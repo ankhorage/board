@@ -1,1 +1,470 @@
-[]
+[
+  {
+    "name": "boardWebsiteRecognition",
+    "title": null,
+    "description": "Boards a pre-recognized website document into a reviewable `AppManifest` draft with explicit diagnostics.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition-boarding/boardWebsiteRecognition.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecognitionBoardingResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: unknown) => RecognitionBoardingResult",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "RecognitionBoardingResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "boardWebsiteUrlAsync",
+    "title": null,
+    "description": "Crawls a public URL, recognizes it through Rules Design and boards only the resulting document.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition-boarding/boardWebsiteUrlAsync.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecognitionBoardingResult"
+    ],
+    "signatures": [
+      {
+        "label": "(url: string) => Promise<RecognitionBoardingResult>",
+        "parameters": [
+          {
+            "name": "url",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<RecognitionBoardingResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionBoardingDiagnostic",
+    "title": null,
+    "description": "One actionable finding about content that could not be mapped faithfully.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognitionBoarding.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognitionBoarding.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "code",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "message",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "pageId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "severity",
+        "kind": "property",
+        "type": "\"error\" | \"info\" | \"warning\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceRefs",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionBoardingNodeProvenance",
+    "title": null,
+    "description": "Round-trip identity of one mapped UiNode back to its recognition and source evidence.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognitionBoarding.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognitionBoarding.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "componentType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "confidence",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodeId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "responsive",
+        "kind": "property",
+        "type": "readonly WebsiteResponsiveVariant[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceRefs",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"recognized\" | \"unresolved\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionBoardingPlan",
+    "title": null,
+    "description": "Reviewable app draft produced from a pre-recognized website document.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognitionBoarding.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognitionBoarding.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecognitionBoardingDiagnostic",
+      "RecognitionBoardingProvenance"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "diagnostics",
+        "kind": "property",
+        "type": "readonly RecognitionBoardingDiagnostic[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"recognition-boarding-plan\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifest",
+        "kind": "property",
+        "type": "AppManifest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provenance",
+        "kind": "property",
+        "type": "RecognitionBoardingProvenance",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "1",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionBoardingProvenance",
+    "title": null,
+    "description": "Recognition evidence retained for debugging because AppManifest has no slot for it.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognitionBoarding.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognitionBoarding.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecognitionBoardingScreenProvenance"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "designTokens",
+        "kind": "property",
+        "type": "readonly WebsiteDesignToken[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "documentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "media",
+        "kind": "property",
+        "type": "readonly WebsiteRecognizedMedia[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observedDocumentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "recognizedAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screens",
+        "kind": "property",
+        "type": "readonly RecognitionBoardingScreenProvenance[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "site",
+        "kind": "property",
+        "type": "WebsiteSite",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "WebsiteSource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionBoardingResult",
+    "title": null,
+    "description": "Outcome of boarding unvalidated recognition input.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/recognitionBoarding.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognitionBoarding.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RecognitionBoardingScreenProvenance",
+    "title": null,
+    "description": "Round-trip identity of one mapped screen.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/recognitionBoarding.ts",
+    "sourceLocation": {
+      "filePath": "src/types/recognitionBoarding.ts",
+      "line": 31,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecognitionBoardingNodeProvenance"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "nodes",
+        "kind": "property",
+        "type": "readonly RecognitionBoardingNodeProvenance[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pageId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screenId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "renderRecognitionBoardingPlan",
+    "title": null,
+    "description": "Renders a boarding plan as deterministic, newline-terminated JSON.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+    "sourceLocation": {
+      "filePath": "src/features/recognition-boarding/renderRecognitionBoardingPlan.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RecognitionBoardingPlan"
+    ],
+    "signatures": [
+      {
+        "label": "(plan: RecognitionBoardingPlan) => string",
+        "parameters": [
+          {
+            "name": "plan",
+            "type": "RecognitionBoardingPlan",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "string",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  }
+]
