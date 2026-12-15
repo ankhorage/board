@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 
 import {
   inspectWebsite,
@@ -7,6 +8,7 @@ import {
 } from './webInspection.js';
 
 export interface BoardCommandServices {
+  readRecognitionFile(path: string): Promise<string>;
   inspectWebsite(options: { readonly url: string }): Promise<InspectWebsiteResult>;
 }
 
@@ -48,6 +50,7 @@ export function createDefaultBoardCommandServices(
         };
 
   return {
+    readRecognitionFile: async (path) => await readFile(path, 'utf8'),
     inspectWebsite({ url }) {
       return inspectWebsite(url, inspectWebsiteOptions);
     },

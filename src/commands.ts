@@ -1,8 +1,12 @@
+import { resolve } from 'node:path';
+
 import type { Capability } from '@ankhorage/contracts/capability';
 import type { AnkhCommandDescriptor } from '@ankhorage/contracts/cli';
 
 import type { BoardCliContext, BoardCliRunResult } from './cli/index.js';
 import { createDefaultBoardCommandServices } from './commandServices.js';
+import { boardWebsiteRecognition } from './features/recognition-boarding/boardWebsiteRecognition.js';
+import { renderRecognitionBoardingPlan } from './features/recognition-boarding/renderRecognitionBoardingPlan.js';
 import { renderWebBoardingPlan } from './webInspection.js';
 
 type BoardCommandPath = readonly [string] | readonly ['manifest', 'generate'];
@@ -103,6 +107,20 @@ async function runWebBoardCommand(
   argv: readonly string[],
   context: BoardCliContext,
 ): Promise<BoardCliRunResult> {
+  const recognition = parseRecognitionArgs(argv);
+  if (recognition.kind === 'error') {
+    context.writeStderr(`${recognition.message}\n`);
+    return { exitCode: 1 };
+  }
+
+  if (recognition.kind === 'ok') {
+    return await runRecognitionBoardCommand(
+      recognition.path,
+      context.services ?? createDefaultBoardCommandServices(context.env),
+      context,
+    );
+  }
+
   const parsed = parseWebCommandArgs(argv);
   if (parsed.kind === 'error') {
     context.writeStderr(`${parsed.message}\n`);
@@ -127,6 +145,70 @@ async function runWebBoardCommand(
 
   context.writeStdout(renderWebBoardingPlan(result.plan));
   return { exitCode: result.exitCode };
+}
+
+type ParsedRecognitionArgs =
+  | { readonly kind: 'absent' }
+  | { readonly kind: 'error'; readonly message: string }
+  | { readonly kind: 'ok'; readonly path: string };
+
+/*** Parses `--recognition <file>` with an optional `--plan`; any other argument is rejected. */
+function parseRecognitionArgs(argv: readonly string[]): ParsedRecognitionArgs {
+  const flagIndex = argv.indexOf('--recognition');
+  if (flagIndex === -1) {
+    return { kind: 'absent' };
+  }
+
+  const path = argv[flagIndex + 1];
+  if (path === undefined || path.trim().length === 0 || path.startsWith('--')) {
+    return { kind: 'error', message: 'Usage: ankhorage-board web --recognition <file> [--plan]' };
+  }
+
+  const extra = argv.filter(
+    (token, index) => index !== flagIndex && index !== flagIndex + 1 && token !== '--plan',
+  );
+  return extra.length === 0
+    ? { kind: 'ok', path }
+    : {
+        kind: 'error',
+        message: 'board web --recognition takes a file and optional `--plan` only.',
+      };
+}
+
+/*** Boards a pre-recognized website JSON file without any network or scraper dependency. */
+async function runRecognitionBoardCommand(
+  recognitionPath: string,
+  services: NonNullable<BoardCliContext['services']>,
+  context: BoardCliContext,
+): Promise<BoardCliRunResult> {
+  const filePath = resolve(context.cwd, recognitionPath);
+
+  let text: string;
+  try {
+    text = await services.readRecognitionFile(filePath);
+  } catch {
+    context.writeStderr(`Could not read recognition file: ${recognitionPath}\n`);
+    return { exitCode: 1 };
+  }
+
+  let input: unknown;
+  try {
+    input = JSON.parse(text);
+  } catch {
+    context.writeStderr(`Recognition file is not valid JSON: ${recognitionPath}\n`);
+    return { exitCode: 1 };
+  }
+
+  const result = boardWebsiteRecognition(input);
+  if (!result.ok) {
+    context.writeStderr(`${result.message}\n`);
+    return { exitCode: 1 };
+  }
+
+  context.writeStdout(renderRecognitionBoardingPlan(result.plan));
+  return {
+    exitCode: result.plan.diagnostics.some((diagnostic) => diagnostic.severity === 'error') ? 1 : 0,
+  };
 }
 
 function matchesPath(path: readonly string[], argv: readonly string[]): boolean {

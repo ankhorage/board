@@ -11,7 +11,13 @@ import { runCli } from '../../src/cli/index.js';
  * planning is available through `ankh plan board web <url>` and produces a
  * generic `AnkhCommandPlan` without calling Board execution handlers.
  *
- * Project creation, crawling, and root CLI sugar remain deferred.
+ * `board web --recognition <file>` boards a pre-recognized
+ * `WebsiteRecognitionDocument` JSON file offline into a reviewable
+ * `AppManifest` draft with provenance and explicit diagnostics for anything
+ * that cannot be represented. The same capability is available as
+ * `boardWebsiteRecognition` from the package entrypoint. Running a Scraper or
+ * recognition pipeline, project creation, crawling, and root CLI sugar remain
+ * deferred.
  *
  * @title Website-source boarding
  * @usage

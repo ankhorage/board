@@ -62,5 +62,6 @@ export function createStubBoardCommandServices(
 ): BoardCommandServices {
   return {
     inspectWebsite: implementation,
+    readRecognitionFile: () => Promise.reject(new Error('No recognition file stubbed.')),
   };
 }
