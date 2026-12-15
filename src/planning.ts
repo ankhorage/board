@@ -40,17 +40,17 @@ async function planBoardWebCommand(request: AnkhPlanningRequest): Promise<AnkhCo
 
 type ParsedBoardWebPlanningArgs =
   | {
-      readonly kind: 'ok';
-      readonly url: string;
-    }
-  | {
       readonly code: string;
       readonly kind: 'error';
       readonly message: string;
+    }
+  | {
+      readonly kind: 'ok';
+      readonly url: string;
     };
 
 function parseBoardWebPlanningArgs(argv: readonly string[]): ParsedBoardWebPlanningArgs {
-  let sourceUrl: string | null = null;
+  let sourceUrl: null | string = null;
 
   for (const token of argv) {
     if (token === '--plan') {

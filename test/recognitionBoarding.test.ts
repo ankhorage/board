@@ -62,7 +62,9 @@ describe('boardWebsiteRecognition screens and navigation', () => {
       'https://wp.example.test/wp-content/uploads/hero.jpg',
     );
   });
+});
 
+describe('boardWebsiteRecognition navigation bindings', () => {
   it('maps pages and observed navigation to routes with stable ids', () => {
     expect(board(readFixture()).manifest.navigator).toMatchObject({
       initialRouteName: 'home',

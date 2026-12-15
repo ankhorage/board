@@ -1,5 +1,7 @@
 import { join } from 'node:path';
 
+import { describe, expect, it } from 'bun:test';
+
 import type {
   AnkhCommandContext,
   AnkhDiscoveredPackage,
@@ -7,14 +9,13 @@ import type {
 } from '@ankhorage/ankh';
 import { runCli } from '@ankhorage/ankh';
 import type { AnkhPackageMetadata } from '@ankhorage/contracts/cli';
-import { describe, expect, it } from 'bun:test';
 
 import provider from '../src/ankh.provider.js';
 import { CAPABILITIES } from '../src/capabilities/index.js';
 
 interface BufferedAnkhContext extends AnkhCommandContext {
-  readonly stdout: string;
   readonly stderr: string;
+  readonly stdout: string;
 }
 
 const fixturePath = join(import.meta.dir, 'fixtures', 'example-com.html');

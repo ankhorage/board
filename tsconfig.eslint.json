@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
+  "exclude": ["dist", "node_modules"],
   "extends": "./tsconfig.json",
-  "include": ["src/**/*.ts", "test/**/*.ts", "paradox.config.ts"],
-  "exclude": ["dist", "node_modules"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "paradox.config.ts"]
 }

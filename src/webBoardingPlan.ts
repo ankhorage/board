@@ -1,13 +1,13 @@
 export interface WebBoardingDiagnostic {
   readonly code: string;
   readonly message: string;
-  readonly severity: 'info' | 'warning' | 'error';
+  readonly severity: 'error' | 'info' | 'warning';
 }
 
 interface WebBoardingSource {
-  readonly fetchedUrl?: string;
   readonly kind: 'website';
   readonly url: string;
+  readonly fetchedUrl?: string;
 }
 
 interface WebBoardingAppSuggestion {
@@ -16,18 +16,18 @@ interface WebBoardingAppSuggestion {
 }
 
 export interface WebBoardingRoute {
-  readonly description?: string;
   readonly headings: readonly string[];
   readonly path: string;
   readonly sections: readonly string[];
   readonly sourceUrl: string;
+  readonly description?: string;
   readonly title?: string;
 }
 
 export interface WebBoardingObservedLink {
   readonly href: string;
-  readonly label?: string;
   readonly sameOrigin: boolean;
+  readonly label?: string;
 }
 
 export interface WebBoardingPlan {

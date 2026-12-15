@@ -43,7 +43,7 @@ function collectObservedMediaKinds(
 function mapMedia(
   entry: WebsiteRecognitionDocument['media'][number],
   kinds: ReadonlyMap<string, string>,
-): MediaAsset | RecognitionBoardingDiagnostic | null {
+): MediaAsset | null | RecognitionBoardingDiagnostic {
   if (entry.asset === null) {
     return null;
   }

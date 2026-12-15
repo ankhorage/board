@@ -7,6 +7,7 @@ import type {
 
 import { RECOGNITION_UNBOUND_INTERACTION_TYPES } from '../../constants/recognitionBoarding.js';
 import type { RecognitionBoardingDiagnostic } from '../../types/recognitionBoarding.js';
+
 import { normalizeRecognitionUrl } from './normalizeRecognitionUrl.js';
 
 /*** Flattens a UiNode tree in document order. */
