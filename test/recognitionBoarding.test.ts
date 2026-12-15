@@ -7,6 +7,18 @@ import { boardWebsiteRecognition, renderRecognitionBoardingPlan } from '../src/i
 
 import fixture from './fixtures/wordpress-recognition.json';
 
+type Mutable = Record<string, unknown> & {
+  pages: { nodes: Record<string, unknown>[] }[];
+};
+
+function firstNode(document: Mutable): Record<string, unknown> {
+  const node = document.pages[0]?.nodes[0];
+  if (node === undefined) {
+    throw new Error('fixture node missing');
+  }
+  return node;
+}
+
 function readFixture(): WebsiteRecognitionDocument {
   return structuredClone(fixture) as WebsiteRecognitionDocument;
 }
@@ -234,6 +246,44 @@ describe('boardWebsiteRecognition input validation', () => {
       nodeId: '["home","body"]',
       pageId: 'home',
       severity: 'error',
+    });
+  });
+});
+
+describe('boardWebsiteRecognition malformed entries', () => {
+  it.each([
+    ['a null media entry', (d: Mutable) => (d.media = [null])],
+    [
+      'a media entry without sourceRefs',
+      (d: Mutable) => (d.media = [{ id: 'm', originalUrl: 'x', asset: null }]),
+    ],
+    [
+      'a media asset without mediaId',
+      (d: Mutable) => (d.media = [{ id: 'm', originalUrl: 'x', sourceRefs: [], asset: {} }]),
+    ],
+    ['a null navigation entry', (d: Mutable) => (d.navigation = [null])],
+    [
+      'a navigation entry without url',
+      (d: Mutable) => (d.navigation = [{ label: 'Home', sourceRef: 'r' }]),
+    ],
+    ['a null node prop', (d: Mutable) => (firstNode(d).props = [null])],
+    ['a node prop without name', (d: Mutable) => (firstNode(d).props = [{ value: 1 }])],
+    ['a null responsive variant', (d: Mutable) => (firstNode(d).responsive = [null])],
+    [
+      'a responsive variant without viewportId',
+      (d: Mutable) => (firstNode(d).responsive = [{ props: [] }]),
+    ],
+    [
+      'a responsive variant with malformed props',
+      (d: Mutable) => (firstNode(d).responsive = [{ viewportId: 'm', props: [null] }]),
+    ],
+  ])('returns controlled diagnostics for %s instead of throwing', (_name, corrupt) => {
+    const document = structuredClone(fixture) as Mutable;
+    corrupt(document);
+
+    expect(boardWebsiteRecognition(document)).toMatchObject({
+      diagnostics: [{ code: 'recognition-invalid', severity: 'error' }],
+      ok: false,
     });
   });
 });
