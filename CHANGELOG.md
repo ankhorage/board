@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.7
+
+### Patch Changes
+
+- cd33572: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.5.6
 
 ### Patch Changes
