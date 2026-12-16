@@ -121,7 +121,7 @@
     "@ankhorage/contracts": "^29.0.0",
     "@ankhorage/rules-design": "^0.12.2",
     "@ankhorage/scraper": "^0.6.7",
-    "@ankhorage/zora": "^32.6.0"
+    "@ankhorage/zora": "^32.6.1"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.7",
