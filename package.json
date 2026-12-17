@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/board",
-  "version": "0.5.33",
+  "version": "0.5.34",
   "description": "Explicit Ankh provider bootstrap for boarding websites and source artifacts into Ankhorage.",
   "keywords": [
     "ankhorage",

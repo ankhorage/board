@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.34
+
+### Patch Changes
+
+- 7f09635: Update dependencies: `@ankhorage/zora`.
+
 ## 0.5.33
 
 ### Patch Changes
