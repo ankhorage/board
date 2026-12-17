@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.18
+
+### Patch Changes
+
+- f0f6a30: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.5.17
 
 ### Patch Changes
