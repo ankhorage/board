@@ -119,7 +119,7 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.6.1",
-    "@ankhorage/rules-design": "^0.13.1",
+    "@ankhorage/rules-design": "^0.13.2",
     "@ankhorage/scraper": "^0.6.7",
     "@ankhorage/zora": "^33.0.1"
   },
