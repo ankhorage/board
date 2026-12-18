@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.39
+
+### Patch Changes
+
+- cc2ecab: Update dependencies: `@ankhorage/zora`.
+
 ## 0.5.38
 
 ### Patch Changes
