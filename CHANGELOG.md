@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.46
+
+### Patch Changes
+
+- ea3d683: Update dependencies: `@ankhorage/zora`.
+
 ## 0.5.45
 
 ### Patch Changes
