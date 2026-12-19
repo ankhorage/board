@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.58
+
+### Patch Changes
+
+- b5092ff: Update dependencies: `@ankhorage/rules-design`.
+
 ## 0.5.57
 
 ### Patch Changes
