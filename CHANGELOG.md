@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.85
+
+### Patch Changes
+
+- f51db1c: Update dependencies: `@ankhorage/rules-design`.
+
 ## 0.5.84
 
 ### Patch Changes
