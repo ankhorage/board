@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.103
+
+### Patch Changes
+
+- c3e8003: Update dependencies: `@ankhorage/zora`.
+
 ## 0.5.102
 
 ### Patch Changes
