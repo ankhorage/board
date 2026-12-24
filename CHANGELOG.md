@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.120
+
+### Patch Changes
+
+- 099eb91: Update dependencies: `@ankhorage/rules-design`.
+
 ## 0.5.119
 
 ### Patch Changes
