@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.131
+
+### Patch Changes
+
+- c8fc4d3: Update dependencies: `@ankhorage/capability`.
+
 ## 0.5.130
 
 ### Patch Changes
