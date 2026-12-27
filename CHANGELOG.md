@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.139
+
+### Patch Changes
+
+- 11d1eae: Update dependencies: `@ankhorage/scraper`.
+
 ## 0.5.138
 
 ### Patch Changes
