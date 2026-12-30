@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.150
+
+### Patch Changes
+
+- 52cbdeb: Update dependencies: `@ankhorage/scraper`.
+
 ## 0.5.149
 
 ### Patch Changes
