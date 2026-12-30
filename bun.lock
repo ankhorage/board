@@ -8,7 +8,7 @@
         "@ankhorage/capability": "^0.2.4",
         "@ankhorage/contracts": "^31.16.0",
         "@ankhorage/rules-design": "^0.25.4",
-        "@ankhorage/scraper": "^0.16.0",
+        "@ankhorage/scraper": "^0.16.1",
         "@ankhorage/zora": "^34.1.1",
       },
       "devDependencies": {
