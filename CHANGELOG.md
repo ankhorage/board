@@ -1,5 +1,12 @@
 # @ankhorage/board
 
+## 0.5.153
+
+### Patch Changes
+
+- 91480f5: Update dependencies: `@ankhorage/contracts`.
+- ce4b647: Update dependencies: `@ankhorage/scraper`.
+
 ## 0.5.152
 
 ### Patch Changes
