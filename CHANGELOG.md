@@ -1,5 +1,11 @@
 # @ankhorage/board
 
+## 0.5.156
+
+### Patch Changes
+
+- ffc9094: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.5.155
 
 ### Patch Changes
